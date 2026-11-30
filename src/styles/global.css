@@ -266,8 +266,9 @@ html[data-mode='city'] body {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  width: fit-content;
   max-width: calc(var(--wiki-max) - 32px);
-  margin: 0 auto 16px;
+  margin: 0 auto 16px 16px;
   padding: 12px;
   border: 1px solid var(--line-strong);
   background: color-mix(in srgb, #9bd23c 10%, var(--panel));
@@ -293,10 +294,19 @@ html[data-mode='city'] body {
   image-rendering: pixelated;
 }
 
+/* Crop to the first ~3100px of the strip (Welcome Plaza through the Museum),
+   minus the dark footer, so no building is cut off at the right edge. */
+.notice-thumb {
+  /* width:0 + min-width:100% lets the text row set the panel width and the strip fill it. */
+  width: 0;
+  min-width: 100%;
+  aspect-ratio: 2000 / 278;
+}
+
 .notice-thumb img {
-  height: 210px;
-  object-fit: cover;
-  object-position: left top;
+  width: 188.6%;
+  max-width: none;
+  height: auto;
 }
 
 .notice-text {
@@ -309,7 +319,8 @@ html[data-mode='city'] body {
 
 .notice-text p {
   margin: 0;
-  max-width: 70ch;
+  font-size: 0.92rem;
+  white-space: nowrap;
 }
 
 .title-row {
@@ -1077,8 +1088,17 @@ blockquote p {
     display: none;
   }
 
+  .notice-thumb {
+    aspect-ratio: 2 / 1;
+  }
+
   .notice-thumb img {
-    height: 230px;
+    width: auto;
+    height: 100%;
+  }
+
+  .notice-text p {
+    white-space: normal;
   }
 
   .article > .title-row,
