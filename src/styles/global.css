@@ -148,6 +148,12 @@ html[data-mode='city'] body {
   color: var(--muted);
 }
 
+/* The rail copy of the logo (above Contents) only shows on wide screens with the
+   contents rail open. Everywhere else the site header carries it. */
+.notice-row .rail-logo {
+  display: none;
+}
+
 .wordmark svg {
   image-rendering: pixelated;
 }
@@ -779,6 +785,22 @@ q {
 /* Wide screens, rail hidden: the contents collapse into the hamburger button
    and open as the same dropdown the narrow layout uses. */
 @media (min-width: 1001px) {
+  .wiki:not([data-toc-hidden]) .wiki-bar {
+    display: none;
+  }
+
+  .wiki:not([data-toc-hidden]) .notice-row {
+    padding-top: 12px;
+  }
+
+  .wiki:not([data-toc-hidden]) .notice-row .rail-logo {
+    display: inline-flex;
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    padding-top: 2px;
+  }
+
   /* The button floats in the left gutter so it stays reachable while scrolling. */
   .wiki[data-toc-hidden] .toc-toggle {
     display: inline-flex;
