@@ -288,7 +288,7 @@ html[data-mode='city'] body {
   gap: 14px;
   width: fit-content;
   max-width: calc(var(--wiki-max) - 32px);
-  margin: 0 auto 16px 16px;
+  margin: 0 auto 16px;
   padding: 12px;
   border: 1px solid var(--line-strong);
   background: color-mix(in srgb, #9bd23c 10%, var(--panel));
