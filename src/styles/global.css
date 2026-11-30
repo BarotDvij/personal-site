@@ -345,8 +345,12 @@ html[data-mode='city'] body {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 8px 20px;
+}
+
+.notice-text .tour-btn {
+  flex: none;
 }
 
 /* Two lines at this size stand about as tall as the Explore button beside them. */
