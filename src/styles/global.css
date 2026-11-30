@@ -343,15 +343,12 @@ html[data-mode='city'] body {
   gap: 8px 20px;
 }
 
+/* Two lines at this size stand about as tall as the Explore button beside them. */
 .notice-text p {
   margin: 0;
-  font-size: 0.92rem;
-}
-
-@media (min-width: 1250px) {
-  .notice-text p {
-    white-space: nowrap;
-  }
+  flex: 1 1 360px;
+  font-size: 0.85rem;
+  line-height: 1.4;
 }
 
 .title-row {
