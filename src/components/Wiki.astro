@@ -137,16 +137,16 @@ const anchor = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
       </nav>
     </div>
     <nav class="tabs" aria-label="Article views">
-      <a href="#article" aria-current="page">Article</a>
-      <a href="#talk">Talk</a>
-    </nav>
-    <div class="from-row">
-      <p class="from">From dvijbarot.wiki, a living article about one builder</p>
-      <div class="from-actions">
+      <div class="tab-group">
+        <a href="#article" aria-current="page">Article</a>
+        <a href="#talk">Talk</a>
+      </div>
+      <div class="tab-group">
         <a href="#career">View history</a>
         <button type="button" class="ghost" data-open-settings aria-haspopup="dialog">Settings</button>
       </div>
-    </div>
+    </nav>
+    <p class="from">From dvijbarot.wiki, a living article about one builder</p>
 
     <aside class="infobox" aria-label="Quick facts">
       <div class="infobox-title">{profile.name}</div>

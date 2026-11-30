@@ -200,27 +200,47 @@ html[data-mode='city'] body {
     linear-gradient(#2a2233, #2a2233) 8px 4px / 4px 8px no-repeat;
 }
 
+/* Page tabs, Wikipedia style: a rule above and below, the current tab marked
+   by a white underline, and the Settings button on the right. */
 .tabs {
   display: flex;
-  gap: 2px;
+  justify-content: space-between;
   align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  border-top: 1px solid var(--line-strong);
   border-bottom: 1px solid var(--line-strong);
 }
 
+.tab-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
 .tabs a {
-  padding: 6px 12px;
+  padding: 7px 8px 6px;
   font-size: 0.9rem;
   text-decoration: none;
   color: var(--link);
-  border: 1px solid transparent;
-  border-bottom: 0;
+  border-bottom: 2px solid transparent;
 }
 
 .tabs a[aria-current='page'] {
   color: var(--ink);
-  background: var(--paper);
-  border-color: var(--line-strong);
+  border-bottom-color: var(--ink);
   margin-bottom: -1px;
+}
+
+.tabs .ghost {
+  padding: 2px 10px;
+  margin: 3px 0 3px 6px;
+  font-size: 0.85rem;
+  color: var(--ink);
+}
+
+.tabs .ghost:hover {
+  border-color: var(--ink);
 }
 
 .wiki-body {
@@ -256,7 +276,7 @@ html[data-mode='city'] body {
 .article h1 {
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(2rem, 5vw, 2.6rem);
+  font-size: clamp(1.7rem, 4.2vw, 2.15rem);
   line-height: 1.15;
   margin: 0;
   padding-bottom: 4px;
@@ -325,9 +345,10 @@ html[data-mode='city'] body {
 
 .title-row {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
+  padding-bottom: 6px;
 }
 
 .title-row h1 {
@@ -336,15 +357,14 @@ html[data-mode='city'] body {
 
 .title-links {
   display: flex;
-  gap: 4px;
-  padding-bottom: 6px;
+  gap: 6px;
 }
 
 .title-links a {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   color: var(--ink);
   border-radius: 2px;
 }
@@ -355,6 +375,8 @@ html[data-mode='city'] body {
 }
 
 .title-links svg {
+  width: 33px;
+  height: 33px;
   image-rendering: pixelated;
 }
 
@@ -416,36 +438,10 @@ html[data-mode='city'] body {
   display: none;
 }
 
-.from-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 6px 12px;
-  margin: 6px 0 18px;
-}
-
 .from {
-  margin: 0;
+  margin: 8px 0 18px;
   font-size: 0.85rem;
   color: var(--muted);
-}
-
-.from-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 0.85rem;
-}
-
-.from-actions .ghost {
-  padding: 2px 10px;
-  font-size: 0.85rem;
-  color: var(--ink);
-}
-
-.from-actions .ghost:hover {
-  border-color: var(--ink);
 }
 
 .article h2 {
@@ -1103,7 +1099,7 @@ blockquote p {
 
   .article > .title-row,
   .article > .tabs,
-  .article > .from-row {
+  .article > .from {
     order: 0;
   }
 
@@ -1767,7 +1763,6 @@ html.party .hud-title {
   .title-links,
   .tour-float,
   .tabs,
-  .from-actions,
   .toc,
   .toc-toggle,
   .city-link,
