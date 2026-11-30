@@ -18,6 +18,8 @@
   --link-visited: #6b4bb8;
   --accent: #e8c547;
   --focus: #2f5fcf;
+  --logo-d: #e8c547; /* db logo letters, drawn on an --ink tile (matches public/favicon.svg) */
+  --logo-b: #ffffff;
   --pixel: 'Silkscreen', ui-monospace, monospace;
   --sans: 'Inter Tight Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif;
@@ -44,6 +46,8 @@
   --link: #8ab4ff;
   --link-visited: #c3a6ff;
   --focus: #8ab4ff;
+  --logo-d: #2a2233;
+  --logo-b: #b86b0b;
   --lens-marketing: #ff7aa8;
   --lens-data: #7fb0ff;
   --lens-pm: #ffbf66;
