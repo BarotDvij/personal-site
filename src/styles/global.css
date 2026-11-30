@@ -249,15 +249,6 @@ html[data-mode='city'] body {
   border-color: var(--ink);
 }
 
-.notice-row {
-  max-width: var(--wiki-max);
-  margin: 0 auto;
-  padding: 0 16px;
-  display: grid;
-  grid-template-columns: var(--toc-w) minmax(0, 1fr);
-  column-gap: 20px;
-}
-
 .wiki-body {
   max-width: var(--wiki-max);
   margin: 0 auto;
@@ -301,8 +292,7 @@ html[data-mode='city'] body {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  grid-column: 2;
-  margin: 0 0 16px;
+  margin: 12px 0 16px;
   padding: 12px;
   border: 1px solid var(--line-strong);
   background: color-mix(in srgb, #9bd23c 10%, var(--panel));
@@ -358,7 +348,7 @@ html[data-mode='city'] body {
   font-size: 0.92rem;
 }
 
-@media (min-width: 1300px) {
+@media (min-width: 1250px) {
   .notice-text p {
     white-space: nowrap;
   }
@@ -776,8 +766,7 @@ q {
 @media (min-width: 1600px) {
   /* Mirror the contents column with an empty gutter on the right so the
      article sits centred. Below this width the gutter collapses. */
-  .wiki-body,
-  .notice-row {
+  .wiki-body {
     grid-template-columns: var(--toc-w) minmax(0, 1fr) var(--toc-w);
   }
 }
@@ -787,10 +776,6 @@ q {
 @media (min-width: 1001px) {
   .wiki:not([data-toc-hidden]) .wiki-bar {
     display: none;
-  }
-
-  .wiki:not([data-toc-hidden]) .notice-row {
-    padding-top: 12px;
   }
 
   .wiki:not([data-toc-hidden]) .toc .rail-logo {
@@ -819,8 +804,7 @@ q {
     padding-left: 68px;
   }
 
-  .wiki[data-toc-hidden] .wiki-body,
-  .wiki[data-toc-hidden] .notice-row {
+  .wiki[data-toc-hidden] .wiki-body {
     grid-template-columns: var(--toc-gutter) minmax(0, 1fr);
   }
 
@@ -849,8 +833,7 @@ q {
 
 @media (min-width: 1600px) {
   /* Keep the article centred when the contents are hidden. */
-  .wiki[data-toc-hidden] .wiki-body,
-  .wiki[data-toc-hidden] .notice-row {
+  .wiki[data-toc-hidden] .wiki-body {
     grid-template-columns: var(--toc-gutter) minmax(0, 1fr) var(--toc-gutter);
   }
 }
@@ -879,8 +862,7 @@ q {
     padding-left: 58px;
   }
 
-  .wiki-body,
-  .notice-row {
+  .wiki-body {
     display: block;
   }
 
@@ -1074,8 +1056,7 @@ blockquote p {
 }
 
 @media (max-width: 760px) {
-  .wiki-body,
-  .notice-row {
+  .wiki-body {
     padding: 0;
   }
 
@@ -1134,13 +1115,13 @@ blockquote p {
 
   .article > .title-row,
   .article > .tabs,
-  .article > .from {
+  .article > .from,
+  .article > .sitenotice {
     order: 0;
   }
 
   .sitenotice {
-    grid-column: auto;
-    margin: 0 16px 16px;
+    margin: 12px 0 16px;
   }
 
   .title-row {
