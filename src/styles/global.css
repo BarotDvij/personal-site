@@ -243,6 +243,15 @@ html[data-mode='city'] body {
   border-color: var(--ink);
 }
 
+.notice-row {
+  max-width: var(--wiki-max);
+  margin: 0 auto;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: var(--toc-w) minmax(0, 1fr);
+  column-gap: 20px;
+}
+
 .wiki-body {
   max-width: var(--wiki-max);
   margin: 0 auto;
@@ -286,9 +295,8 @@ html[data-mode='city'] body {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  width: fit-content;
-  max-width: calc(var(--wiki-max) - 32px);
-  margin: 0 auto 16px;
+  grid-column: 2;
+  margin: 0 0 16px;
   padding: 12px;
   border: 1px solid var(--line-strong);
   background: color-mix(in srgb, #9bd23c 10%, var(--panel));
@@ -317,13 +325,15 @@ html[data-mode='city'] body {
 /* Crop to the first ~3100px of the strip (Welcome Plaza through the Museum),
    minus the dark footer, so no building is cut off at the right edge. */
 .notice-thumb {
-  /* width:0 + min-width:100% lets the text row set the panel width and the strip fill it. */
-  width: 0;
-  min-width: 100%;
+  position: relative;
   aspect-ratio: 2000 / 278;
 }
 
+/* Anchored to the bottom so any trimming comes off the sky, not the ground. */
 .notice-thumb img {
+  position: absolute;
+  left: 0;
+  bottom: 0;
   width: 188.6%;
   max-width: none;
   height: auto;
@@ -340,7 +350,12 @@ html[data-mode='city'] body {
 .notice-text p {
   margin: 0;
   font-size: 0.92rem;
-  white-space: nowrap;
+}
+
+@media (min-width: 1300px) {
+  .notice-text p {
+    white-space: nowrap;
+  }
 }
 
 .title-row {
@@ -755,7 +770,8 @@ q {
 @media (min-width: 1600px) {
   /* Mirror the contents column with an empty gutter on the right so the
      article sits centred. Below this width the gutter collapses. */
-  .wiki-body {
+  .wiki-body,
+  .notice-row {
     grid-template-columns: var(--toc-w) minmax(0, 1fr) var(--toc-w);
   }
 }
@@ -784,7 +800,8 @@ q {
     padding-left: 68px;
   }
 
-  .wiki[data-toc-hidden] .wiki-body {
+  .wiki[data-toc-hidden] .wiki-body,
+  .wiki[data-toc-hidden] .notice-row {
     grid-template-columns: var(--toc-gutter) minmax(0, 1fr);
   }
 
@@ -813,7 +830,8 @@ q {
 
 @media (min-width: 1600px) {
   /* Keep the article centred when the contents are hidden. */
-  .wiki[data-toc-hidden] .wiki-body {
+  .wiki[data-toc-hidden] .wiki-body,
+  .wiki[data-toc-hidden] .notice-row {
     grid-template-columns: var(--toc-gutter) minmax(0, 1fr) var(--toc-gutter);
   }
 }
@@ -842,7 +860,8 @@ q {
     padding-left: 58px;
   }
 
-  .wiki-body {
+  .wiki-body,
+  .notice-row {
     display: block;
   }
 
@@ -1036,7 +1055,8 @@ blockquote p {
 }
 
 @media (max-width: 760px) {
-  .wiki-body {
+  .wiki-body,
+  .notice-row {
     padding: 0;
   }
 
@@ -1093,10 +1113,6 @@ blockquote p {
     height: 100%;
   }
 
-  .notice-text p {
-    white-space: normal;
-  }
-
   .article > .title-row,
   .article > .tabs,
   .article > .from {
@@ -1104,6 +1120,7 @@ blockquote p {
   }
 
   .sitenotice {
+    grid-column: auto;
     margin: 0 16px 16px;
   }
 
