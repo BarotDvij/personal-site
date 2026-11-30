@@ -103,20 +103,19 @@ const anchor = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
       </svg>
       <span>dvijbarot<b>.wiki</b></span>
     </a>
-    <div class="bar-actions">
-      <button type="button" class="ghost" data-open-settings aria-haspopup="dialog">Settings</button>
-    </div>
   </header>
 
-  <nav class="tabs" aria-label="Article views">
-    <div class="tab-group">
-      <a href="#article" aria-current="page">Article</a>
-      <a href="#talk">Talk</a>
+  <div class="sitenotice">
+    <button type="button" class="notice-thumb" data-set-mode="city" aria-label="Open Dvij City">
+      <img src="/city-banner.webp" alt="" width="5848" height="460" />
+    </button>
+    <div class="notice-text">
+      <p><b>This article is also a city.</b> Every role and project below is a building you can walk into, with data pipelines running underground.</p>
+      <button type="button" class="tour-btn" data-set-mode="city">
+        <span class="px-icon" aria-hidden="true"></span> Explore Dvij City
+      </button>
     </div>
-    <div class="tab-group">
-      <a href="#career">View history</a>
-    </div>
-  </nav>
+  </div>
 
   <div class="wiki-body">
   <nav class="toc" id="toc" aria-label="Contents">
@@ -128,18 +127,6 @@ const anchor = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   </nav>
 
   <main class="article" id="article" tabindex="-1">
-    <div class="sitenotice">
-      <button type="button" class="notice-thumb" data-set-mode="city" aria-label="Open Dvij City">
-        <img src="/city-banner.webp" alt="" width="5848" height="460" />
-      </button>
-      <div class="notice-text">
-        <p><b>This article is also a city.</b> Every role and project below is a building you can walk into, with data pipelines running underground.</p>
-        <button type="button" class="tour-btn" data-set-mode="city">
-          <span class="px-icon" aria-hidden="true"></span> Explore Dvij City
-        </button>
-      </div>
-    </div>
-
     <div class="title-row">
       <h1>{profile.name}</h1>
       <nav class="title-links" aria-label="Contact and profiles">
@@ -149,7 +136,17 @@ const anchor = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
         <a href={`mailto:${profile.links.email}`} aria-label={`Email ${profile.links.email}`} title="Email"><PixelIcon name="mail" /></a>
       </nav>
     </div>
-    <p class="from">From dvijbarot.wiki, a living article about one builder</p>
+    <nav class="tabs" aria-label="Article views">
+      <a href="#article" aria-current="page">Article</a>
+      <a href="#talk">Talk</a>
+    </nav>
+    <div class="from-row">
+      <p class="from">From dvijbarot.wiki, a living article about one builder</p>
+      <div class="from-actions">
+        <a href="#career">View history</a>
+        <button type="button" class="ghost" data-open-settings aria-haspopup="dialog">Settings</button>
+      </div>
+    </div>
 
     <aside class="infobox" aria-label="Quick facts">
       <div class="infobox-title">{profile.name}</div>

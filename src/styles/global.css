@@ -152,12 +152,6 @@ html[data-mode='city'] body {
   image-rendering: pixelated;
 }
 
-.bar-actions {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
-
 .ghost {
   background: none;
   border: 1px solid var(--line-strong);
@@ -207,22 +201,10 @@ html[data-mode='city'] body {
 }
 
 .tabs {
-  max-width: var(--wiki-max);
-  margin: 0 auto;
-  padding: 0 16px;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 8px;
-  border-bottom: 1px solid var(--line-strong);
-  flex-wrap: wrap;
-}
-
-.tab-group {
   display: flex;
   gap: 2px;
   align-items: flex-end;
-  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line-strong);
 }
 
 .tabs a {
@@ -232,12 +214,6 @@ html[data-mode='city'] body {
   color: var(--link);
   border: 1px solid transparent;
   border-bottom: 0;
-}
-
-/* Pull the last tab's text out to the same right edge as the Settings button
-   (cancels its 12px padding and 1px border). */
-.tab-group:last-child a:last-child {
-  margin-right: -13px;
 }
 
 .tabs a[aria-current='page'] {
@@ -251,6 +227,7 @@ html[data-mode='city'] body {
   max-width: var(--wiki-max);
   margin: 0 auto;
   padding: 0 16px;
+  border-top: 1px solid var(--line-strong);
   display: grid;
   grid-template-columns: var(--toc-w) minmax(0, 1fr);
   column-gap: 20px;
@@ -283,14 +260,14 @@ html[data-mode='city'] body {
   line-height: 1.15;
   margin: 0;
   padding-bottom: 4px;
-  border-bottom: 1px solid var(--line-strong);
 }
 
 .sitenotice {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  margin: 0 0 18px;
+  max-width: calc(var(--wiki-max) - 32px);
+  margin: 0 auto 16px;
   padding: 12px;
   border: 1px solid var(--line-strong);
   background: color-mix(in srgb, #9bd23c 10%, var(--panel));
@@ -317,14 +294,22 @@ html[data-mode='city'] body {
 }
 
 .notice-thumb img {
-  height: 345px;
+  height: 210px;
   object-fit: cover;
   object-position: left top;
 }
 
+.notice-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+}
+
 .notice-text p {
-  margin: 0 0 8px;
-  max-width: 60ch;
+  margin: 0;
+  max-width: 70ch;
 }
 
 .title-row {
@@ -332,7 +317,6 @@ html[data-mode='city'] body {
   align-items: flex-end;
   justify-content: space-between;
   gap: 12px;
-  border-bottom: 1px solid var(--line-strong);
 }
 
 .title-row h1 {
@@ -421,10 +405,36 @@ html[data-mode='city'] body {
   display: none;
 }
 
-.from {
+.from-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
   margin: 6px 0 18px;
+}
+
+.from {
+  margin: 0;
   font-size: 0.85rem;
   color: var(--muted);
+}
+
+.from-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.85rem;
+}
+
+.from-actions .ghost {
+  padding: 2px 10px;
+  font-size: 0.85rem;
+  color: var(--ink);
+}
+
+.from-actions .ghost:hover {
+  border-color: var(--ink);
 }
 
 .article h2 {
@@ -735,13 +745,6 @@ q {
   margin-right: auto;
 }
 
-@media (min-width: 1001px) {
-  /* Line the Article and Talk tabs up with the article column. */
-  .tabs {
-    padding-left: calc(16px + var(--toc-w) + 20px);
-  }
-}
-
 @media (min-width: 1600px) {
   /* Mirror the contents column with an empty gutter on the right so the
      article sits centred. Below this width the gutter collapses. */
@@ -780,11 +783,6 @@ q {
 
   .wiki[data-toc-hidden] .article {
     grid-column: 2;
-  }
-
-  .wiki[data-toc-hidden] .tabs {
-    padding-left: calc(16px + var(--toc-gutter) + 20px);
-    padding-right: 16px;
   }
 
   .wiki[data-toc-hidden] .toc {
@@ -1051,8 +1049,7 @@ blockquote p {
     order: 3;
   }
 
-  .article > h1,
-  .article > .sitenotice {
+  .article > h1 {
     order: 0;
   }
 
@@ -1084,9 +1081,14 @@ blockquote p {
     height: 230px;
   }
 
-  .article > .sitenotice,
-  .article > .title-row {
+  .article > .title-row,
+  .article > .tabs,
+  .article > .from-row {
     order: 0;
+  }
+
+  .sitenotice {
+    margin: 0 16px 16px;
   }
 
   .title-row {
@@ -1114,11 +1116,6 @@ blockquote p {
 
   .career-table tr:first-child {
     border-top: 1px solid var(--line-strong);
-  }
-
-  .bar-actions .ghost {
-    padding: 5px 8px;
-    font-size: 0.8rem;
   }
 
   .tour-btn {
@@ -1745,12 +1742,12 @@ html.party .hud-title {
   .city,
   .settings,
   .mode-wipe,
-  .wiki-bar .bar-actions,
   .sitenotice,
   .locator,
   .title-links,
   .tour-float,
   .tabs,
+  .from-actions,
   .toc,
   .toc-toggle,
   .city-link,
