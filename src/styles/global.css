@@ -150,7 +150,7 @@ html[data-mode='city'] body {
 
 /* The rail copy of the logo (above Contents) only shows on wide screens with the
    contents rail open. Everywhere else the site header carries it. */
-.notice-row .rail-logo {
+.toc .rail-logo {
   display: none;
 }
 
@@ -793,12 +793,9 @@ q {
     padding-top: 12px;
   }
 
-  .wiki:not([data-toc-hidden]) .notice-row .rail-logo {
-    display: inline-flex;
-    grid-column: 1;
-    grid-row: 1;
-    align-self: start;
-    padding-top: 2px;
+  .wiki:not([data-toc-hidden]) .toc .rail-logo {
+    display: flex;
+    padding: 0 0 14px;
   }
 
   /* The button floats in the left gutter so it stays reachable while scrolling. */
