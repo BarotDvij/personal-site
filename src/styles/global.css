@@ -152,14 +152,14 @@ html[data-mode='city'] body {
   color: var(--muted);
 }
 
-.wordmark svg {
-  image-rendering: pixelated;
+/* The rail copy of the logo (above Contents) only shows on wide screens with the
+   contents rail open. Everywhere else the site header carries it. */
+.toc .rail-logo {
+  display: none;
 }
 
-.bar-actions {
-  display: flex;
-  gap: 8px;
-  align-items: center;
+.wordmark svg {
+  image-rendering: pixelated;
 }
 
 .ghost {
@@ -210,51 +210,54 @@ html[data-mode='city'] body {
     linear-gradient(#2a2233, #2a2233) 8px 4px / 4px 8px no-repeat;
 }
 
+/* Page tabs, Wikipedia style: a rule above and below, the current tab marked
+   by a white underline, and the Settings button on the right. */
 .tabs {
-  max-width: var(--wiki-max);
-  margin: 0 auto;
-  padding: 0 16px;
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 8px;
-  border-bottom: 1px solid var(--line-strong);
   flex-wrap: wrap;
+  gap: 0 12px;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
 }
 
 .tab-group {
   display: flex;
-  gap: 2px;
-  align-items: flex-end;
-  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
 }
 
 .tabs a {
-  padding: 6px 12px;
+  padding: 7px 8px 6px;
   font-size: 0.9rem;
   text-decoration: none;
   color: var(--link);
-  border: 1px solid transparent;
-  border-bottom: 0;
-}
-
-/* Pull the last tab's text out to the same right edge as the Settings button
-   (cancels its 12px padding and 1px border). */
-.tab-group:last-child a:last-child {
-  margin-right: -13px;
+  border-bottom: 2px solid transparent;
 }
 
 .tabs a[aria-current='page'] {
   color: var(--ink);
-  background: var(--paper);
-  border-color: var(--line-strong);
+  border-bottom-color: var(--ink);
   margin-bottom: -1px;
+}
+
+.tabs .ghost {
+  padding: 2px 10px;
+  margin: 3px 0 3px 6px;
+  font-size: 0.85rem;
+  color: var(--ink);
+}
+
+.tabs .ghost:hover {
+  border-color: var(--ink);
 }
 
 .wiki-body {
   max-width: var(--wiki-max);
   margin: 0 auto;
   padding: 0 16px;
+  border-top: 1px solid var(--line-strong);
   display: grid;
   grid-template-columns: var(--toc-w) minmax(0, 1fr);
   column-gap: 20px;
@@ -283,18 +286,17 @@ html[data-mode='city'] body {
 .article h1 {
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(2rem, 5vw, 2.6rem);
+  font-size: clamp(1.7rem, 4.2vw, 2.15rem);
   line-height: 1.15;
   margin: 0;
   padding-bottom: 4px;
-  border-bottom: 1px solid var(--line-strong);
 }
 
 .sitenotice {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  margin: 0 0 18px;
+  margin: 12px 0 16px;
   padding: 12px;
   border: 1px solid var(--line-strong);
   background: color-mix(in srgb, #9bd23c 10%, var(--panel));
@@ -320,23 +322,45 @@ html[data-mode='city'] body {
   image-rendering: pixelated;
 }
 
-.notice-thumb img {
-  height: 345px;
-  object-fit: cover;
-  object-position: left top;
+/* Crop to the first ~3100px of the strip (Welcome Plaza through the Museum),
+   minus the dark footer, so no building is cut off at the right edge. */
+.notice-thumb {
+  position: relative;
+  aspect-ratio: 2000 / 278;
 }
 
+/* Anchored to the bottom so any trimming comes off the sky, not the ground. */
+.notice-thumb img {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 188.6%;
+  max-width: none;
+  height: auto;
+}
+
+.notice-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+}
+
+/* Two lines at this size stand about as tall as the Explore button beside them. */
 .notice-text p {
-  margin: 0 0 8px;
-  max-width: 60ch;
+  margin: 0;
+  flex: 1 1 360px;
+  font-size: 0.85rem;
+  line-height: 1.4;
 }
 
 .title-row {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
-  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 6px;
 }
 
 .title-row h1 {
@@ -345,15 +369,14 @@ html[data-mode='city'] body {
 
 .title-links {
   display: flex;
-  gap: 4px;
-  padding-bottom: 6px;
+  gap: 6px;
 }
 
 .title-links a {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   color: var(--ink);
   border-radius: 2px;
 }
@@ -364,6 +387,8 @@ html[data-mode='city'] body {
 }
 
 .title-links svg {
+  width: 33px;
+  height: 33px;
   image-rendering: pixelated;
 }
 
@@ -426,7 +451,7 @@ html[data-mode='city'] body {
 }
 
 .from {
-  margin: 6px 0 18px;
+  margin: 8px 0 18px;
   font-size: 0.85rem;
   color: var(--muted);
 }
@@ -739,13 +764,6 @@ q {
   margin-right: auto;
 }
 
-@media (min-width: 1001px) {
-  /* Line the Article and Talk tabs up with the article column. */
-  .tabs {
-    padding-left: calc(16px + var(--toc-w) + 20px);
-  }
-}
-
 @media (min-width: 1600px) {
   /* Mirror the contents column with an empty gutter on the right so the
      article sits centred. Below this width the gutter collapses. */
@@ -757,6 +775,15 @@ q {
 /* Wide screens, rail hidden: the contents collapse into the hamburger button
    and open as the same dropdown the narrow layout uses. */
 @media (min-width: 1001px) {
+  .wiki:not([data-toc-hidden]) .wiki-bar {
+    display: none;
+  }
+
+  .wiki:not([data-toc-hidden]) .toc .rail-logo {
+    display: flex;
+    padding: 0 0 14px;
+  }
+
   /* The button floats in the left gutter so it stays reachable while scrolling. */
   .wiki[data-toc-hidden] .toc-toggle {
     display: inline-flex;
@@ -784,11 +811,6 @@ q {
 
   .wiki[data-toc-hidden] .article {
     grid-column: 2;
-  }
-
-  .wiki[data-toc-hidden] .tabs {
-    padding-left: calc(16px + var(--toc-gutter) + 20px);
-    padding-right: 16px;
   }
 
   .wiki[data-toc-hidden] .toc {
@@ -1055,8 +1077,7 @@ blockquote p {
     order: 3;
   }
 
-  .article > h1,
-  .article > .sitenotice {
+  .article > h1 {
     order: 0;
   }
 
@@ -1084,13 +1105,24 @@ blockquote p {
     display: none;
   }
 
-  .notice-thumb img {
-    height: 230px;
+  .notice-thumb {
+    aspect-ratio: 2 / 1;
   }
 
-  .article > .sitenotice,
-  .article > .title-row {
+  .notice-thumb img {
+    width: auto;
+    height: 100%;
+  }
+
+  .article > .title-row,
+  .article > .tabs,
+  .article > .from,
+  .article > .sitenotice {
     order: 0;
+  }
+
+  .sitenotice {
+    margin: 12px 0 16px;
   }
 
   .title-row {
@@ -1118,11 +1150,6 @@ blockquote p {
 
   .career-table tr:first-child {
     border-top: 1px solid var(--line-strong);
-  }
-
-  .bar-actions .ghost {
-    padding: 5px 8px;
-    font-size: 0.8rem;
   }
 
   .tour-btn {
@@ -1749,7 +1776,6 @@ html.party .hud-title {
   .city,
   .settings,
   .mode-wipe,
-  .wiki-bar .bar-actions,
   .sitenotice,
   .locator,
   .title-links,
