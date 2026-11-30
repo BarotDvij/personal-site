@@ -324,21 +324,21 @@ html[data-mode='city'] body {
   image-rendering: pixelated;
 }
 
-/* Crop to the first ~3100px of the strip (Welcome Plaza through the Museum),
-   minus the dark footer, so no building is cut off at the right edge. */
+/* Fixed height, so a wider window reveals more of the city to the right
+   instead of scaling the strip up. The image is a little taller than the
+   frame and anchored bottom left, so the trim comes off the sky. */
 .notice-thumb {
   position: relative;
-  aspect-ratio: 2000 / 278;
+  height: 140px;
 }
 
-/* Anchored to the bottom so any trimming comes off the sky, not the ground. */
 .notice-thumb img {
   position: absolute;
   left: 0;
   bottom: 0;
-  width: 188.6%;
+  width: auto;
   max-width: none;
-  height: auto;
+  height: 148px;
 }
 
 .notice-text {
@@ -1108,12 +1108,11 @@ blockquote p {
   }
 
   .notice-thumb {
-    aspect-ratio: 2 / 1;
+    height: 160px;
   }
 
   .notice-thumb img {
-    width: auto;
-    height: 100%;
+    height: 170px;
   }
 
   .article > .title-row,
