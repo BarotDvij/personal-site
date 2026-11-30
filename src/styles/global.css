@@ -19,7 +19,7 @@
   --accent: #e8c547;
   --focus: #2f5fcf;
   --logo-d: #e8c547; /* db logo letters, drawn on an --ink tile (matches public/favicon.svg) */
-  --logo-b: #ffffff;
+  --logo-b: #e7e9ec;
   --pixel: 'Silkscreen', ui-monospace, monospace;
   --sans: 'Inter Tight Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif;
