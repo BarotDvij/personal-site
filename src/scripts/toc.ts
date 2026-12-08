@@ -70,6 +70,10 @@ if (toc && toggle) {
     queued = false;
     let current = 'article';
     for (const el of targets) if (el.getBoundingClientRect().top <= 120) current = el.id;
+    // The last section is too short to scroll its heading up to the line, so
+    // reaching the last 75px of the page counts as being in it.
+    const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 75;
+    if (atBottom && targets.length) current = targets[targets.length - 1].id;
     links.forEach((a, id) => (id === current ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
   };
   const schedule = () => {
