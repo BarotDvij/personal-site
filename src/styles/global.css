@@ -1014,6 +1014,16 @@ blockquote p {
   break-inside: avoid;
 }
 
+/* Clicking Talk jumps to the contact line and highlights the email and LinkedIn
+   links in yellow, like a search-result jump on Wikipedia. */
+.lead:target a[href^='mailto:'],
+.lead:target a[href*='linkedin.com'] {
+  background: #ffe55c;
+  color: #1a3fa0;
+  box-shadow: 0 0 0 2px #ffe55c;
+  border-radius: 2px;
+}
+
 .refs li:target {
   background: color-mix(in srgb, var(--accent) 35%, transparent);
 }
