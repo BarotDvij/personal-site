@@ -480,13 +480,12 @@ html[data-mode='city'] body {
   margin: 16px 0 2px;
 }
 
-/* Optical alignment: with the side borders gone, text and the city box sit tight
-   against the rail, so they overshoot 1px to the left. Auto-width blocks grow on
+/* Optical alignment: with the side borders gone, text sits tight
+   against the rail, so they overshoot 1px to the left (the green city notice box stays put). Auto-width blocks grow on
    the left only, so the right edge stays put. Bulleted text is left alone. */
 .article h1,
 .article h2,
 .article h3,
-.article .sitenotice,
 .article .from,
 .article > .lead,
 .article > .lead-more,
