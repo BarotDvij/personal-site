@@ -806,9 +806,29 @@ q {
     border-color: var(--ink);
   }
 
-  /* Keep the wordmark clear of the floating button while the page is at the top. */
+  /* No top bar when collapsed: it would push the article down. The logo sits
+     in the left gutter above the contents button, the ".wiki" text is dropped,
+     so the minimized contents button and branding fit in the side. */
   .wiki[data-toc-hidden] .wiki-bar {
-    padding-left: 60px;
+    position: relative;
+    height: 0;
+    padding: 0;
+  }
+
+  .wiki[data-toc-hidden] .wiki-bar .wordmark {
+    position: fixed;
+    z-index: 25;
+    top: 14px;
+    left: calc(max(0px, (100vw - var(--wiki-max)) / 2) + 16px + 4px);
+    margin: 0;
+  }
+
+  .wiki[data-toc-hidden] .wordmark span {
+    display: none;
+  }
+
+  .wiki[data-toc-hidden] .toc-toggle {
+    top: 48px;
   }
 
   .wiki[data-toc-hidden] .wiki-body {
