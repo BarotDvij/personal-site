@@ -770,17 +770,15 @@ q {
   margin-right: auto;
 }
 
-@media (min-width: 1600px) {
-  /* Mirror the contents column with an empty gutter on the right so the
-     article sits centred. Below this width the gutter collapses. */
-  .wiki-body {
-    grid-template-columns: var(--toc-w) minmax(0, 1fr) var(--toc-w);
-  }
-}
-
 /* Wide screens, rail hidden: the contents collapse into the hamburger button
    and open as the same dropdown the narrow layout uses. */
 @media (min-width: 1001px) {
+  /* Fixed empty strip on the right, the same width as the minimized strip on the
+     left, so the article's right edge never moves when the contents toggle. */
+  .wiki-body {
+    grid-template-columns: var(--toc-w) minmax(0, 1fr) var(--toc-gutter);
+  }
+
   .wiki:not([data-toc-hidden]) .wiki-bar {
     display: none;
   }
@@ -812,7 +810,7 @@ q {
   }
 
   .wiki[data-toc-hidden] .wiki-body {
-    grid-template-columns: var(--toc-gutter) minmax(0, 1fr);
+    grid-template-columns: var(--toc-gutter) minmax(0, 1fr) var(--toc-gutter);
   }
 
   .wiki[data-toc-hidden] .article {
@@ -835,13 +833,6 @@ q {
 
   .wiki[data-toc-hidden] .toc.open {
     display: block;
-  }
-}
-
-@media (min-width: 1600px) {
-  /* Keep the article centred when the contents are hidden. */
-  .wiki[data-toc-hidden] .wiki-body {
-    grid-template-columns: var(--toc-gutter) minmax(0, 1fr) var(--toc-gutter);
   }
 }
 
