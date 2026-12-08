@@ -148,6 +148,22 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+// ----- Talk highlight -----
+// Clicking Talk highlights the contact links (like a search-result jump on
+// Wikipedia). Any click elsewhere, or leaving the #talk hash, clears it.
+
+const talkLead = document.getElementById('talk');
+
+function setTalkHighlight(on: boolean) {
+  talkLead?.classList.toggle('talk-hl', on);
+}
+
+document.addEventListener('click', (e) => {
+  setTalkHighlight(!!(e.target as HTMLElement).closest('a[href="#talk"]'));
+});
+window.addEventListener('hashchange', () => setTalkHighlight(location.hash === '#talk'));
+if (location.hash === '#talk') setTalkHighlight(true);
+
 // ----- boot -----
 
 const initial = load();

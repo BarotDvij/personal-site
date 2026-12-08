@@ -1014,14 +1014,15 @@ blockquote p {
   break-inside: avoid;
 }
 
-/* Clicking Talk jumps to the contact line and highlights the email and LinkedIn
-   links in yellow, like a search-result jump on Wikipedia. */
-.lead:target a[href^='mailto:'],
-.lead:target a[href*='linkedin.com'] {
-  background: #ffe55c;
+/* Clicking Talk highlights the email and LinkedIn links in yellow, like a
+   search-result jump on Wikipedia. Square corners, no padding beyond the text,
+   and main.ts clears it on the next click anywhere else. */
+.lead.talk-hl a[href^='mailto:'],
+.lead.talk-hl a[href*='linkedin.com'] {
+  /* A fixed-height band hugging the glyphs (the default inline background is
+     about 20% taller than the letters). */
+  background: linear-gradient(#ffe55c, #ffe55c) center / 100% 1.05em no-repeat;
   color: #1a3fa0;
-  box-shadow: 0 0 0 2px #ffe55c;
-  border-radius: 2px;
 }
 
 .refs li:target {
