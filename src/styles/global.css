@@ -690,8 +690,8 @@ q {
 .toc-title {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  justify-content: flex-start;
+  gap: 10px;
   font-weight: 700;
   padding: 0 10px 6px 22px;
   border-bottom: 1px solid var(--line);
