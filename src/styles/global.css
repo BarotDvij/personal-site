@@ -272,6 +272,7 @@ html[data-mode='city'] body {
   background: var(--paper);
   border: 1px solid var(--line-strong);
   border-top: 0;
+  border-right: 0; /* no line between the article and the right gutter */
   padding: 20px 28px 40px;
 }
 
