@@ -148,20 +148,32 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-// ----- Talk highlight -----
-// Clicking Talk highlights the contact links (like a search-result jump on
-// Wikipedia). Any click elsewhere, or leaving the #talk hash, clears it.
+// ----- Jump highlights -----
+// Clicking Talk highlights the contact links, and clicking View history
+// highlights the Career heading (like a search-result jump on Wikipedia).
+// Any click elsewhere clears them. The View history link is matched inside
+// the tabs only, so the Career link in the contents rail does not trigger it.
 
 const talkLead = document.getElementById('talk');
+const careerSection = document.getElementById('career');
 
 function setTalkHighlight(on: boolean) {
   talkLead?.classList.toggle('talk-hl', on);
 }
 
+function setCareerHighlight(on: boolean) {
+  careerSection?.classList.toggle('career-hl', on);
+}
+
 document.addEventListener('click', (e) => {
-  setTalkHighlight(!!(e.target as HTMLElement).closest('a[href="#talk"]'));
+  const target = e.target as HTMLElement;
+  setTalkHighlight(!!target.closest('a[href="#talk"]'));
+  setCareerHighlight(!!target.closest('.tabs a[href="#career"]'));
 });
-window.addEventListener('hashchange', () => setTalkHighlight(location.hash === '#talk'));
+window.addEventListener('hashchange', () => {
+  setTalkHighlight(location.hash === '#talk');
+  if (location.hash !== '#career') setCareerHighlight(false);
+});
 if (location.hash === '#talk') setTalkHighlight(true);
 
 // ----- boot -----

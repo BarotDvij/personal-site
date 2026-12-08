@@ -1041,6 +1041,12 @@ blockquote p {
   color: #1a3fa0;
 }
 
+/* Clicking View history highlights just the word "Career" the same way. */
+#career.career-hl .hl-text {
+  background: linear-gradient(#ffe55c, #ffe55c) center / 100% 1.05em no-repeat;
+  color: #1f2328; /* stays dark on the yellow in dark mode too */
+}
+
 .refs li:target {
   background: color-mix(in srgb, var(--accent) 35%, transparent);
 }
