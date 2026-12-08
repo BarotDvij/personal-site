@@ -57,8 +57,8 @@ const strongTowns = cite('Strong Towns', 'https://www.strongtowns.org/');
 
 const current = profile.experience[0];
 const sections = [
-  ['early-life', 'Early Life & Education'],
   ['career', 'Career'],
+  ['early-life', 'Early Life & Education'],
   ['projects', 'Projects'],
   ['awards', 'Awards'],
   ['civic', 'Personal life'],
@@ -206,17 +206,6 @@ const anchor = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
       Barot is currently holding the <b>{current.role}</b> position at <Org e={current} />, <Fragment set:html={current.now} />. His work spans AI engineering and enablement, program, project, and <a href="https://en.wikipedia.org/wiki/Product_management">product management</a>, <a href="https://en.wikipedia.org/wiki/Data_engineering">data engineering</a>, <a href="https://en.wikipedia.org/wiki/Search_engine_optimization">SEO</a>, <a href="https://en.wikipedia.org/wiki/Generative_engine_optimization">GEO</a>, <a href="https://en.wikipedia.org/wiki/Marketing_strategy">marketing strategy</a>, and <a href="https://en.wikipedia.org/wiki/Software_development">software development</a>. His work has touched <a href="https://en.wikipedia.org/wiki/Pipeline_(computing)">data pipelines</a>, marketing channels, web platforms, <a href="https://en.wikipedia.org/wiki/Software_agent">agent harnesses</a>, and full-stack products<Cite n={summit} />. Barot's working philosophy is summed up in one line: "{profile.philosophy}"
     </p>
 
-    <section id="early-life" aria-labelledby="early-h">
-      <h2 id="early-h">Early Life &amp; Education</h2>
-      <p>
-        Dvij Barot was born in <a href="https://en.wikipedia.org/wiki/Scarborough,_Toronto">Scarborough</a>, Ontario. He moved to <a href="https://en.wikipedia.org/wiki/Guelph">Guelph</a>, Ontario at four years of age, where he completed his primary schooling. He moved to <a href="https://en.wikipedia.org/wiki/Kitchener%E2%80%93Waterloo">Kitchener-Waterloo</a>, Ontario when he turned 14, where he attended Huron Heights Secondary School.
-      </p>
-      <p>
-        Currently, Dvij is in his third year of his undergraduate degree at the <a href={profile.education.url}>University of Waterloo</a> in the <a href="https://uwaterloo.ca/engineering/future-students/management-engineering">Management Engineering</a> program.{' '}
-        Management Engineering is often described as a combination of <a href="https://en.wikipedia.org/wiki/Software_engineering">software engineering</a> and <a href="https://en.wikipedia.org/wiki/Industrial_engineering">industrial engineering</a>, with the University of Waterloo's program being considered a pioneer in the modernization of the field<Cite n={wlooNews} />. Courses include Databases and Software Design, Probability and Statistics II, Algorithms and Data Structures, Modelling in Operations Research, Introduction to Machine Learning, and Organizational Behaviour<Cite n={wlooCalendar} />.
-      </p>
-    </section>
-
     <section id="career" aria-labelledby="career-h">
       <h2 id="career-h">Career</h2>
       <ul class="awards">
@@ -233,6 +222,17 @@ const anchor = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
           </li>
         ))}
       </ul>
+    </section>
+
+    <section id="early-life" aria-labelledby="early-h">
+      <h2 id="early-h">Early Life &amp; Education</h2>
+      <p>
+        Dvij Barot was born in <a href="https://en.wikipedia.org/wiki/Scarborough,_Toronto">Scarborough</a>, Ontario. He moved to <a href="https://en.wikipedia.org/wiki/Guelph">Guelph</a>, Ontario at four years of age, where he completed his primary schooling. He moved to <a href="https://en.wikipedia.org/wiki/Kitchener%E2%80%93Waterloo">Kitchener-Waterloo</a>, Ontario when he turned 14, where he attended Huron Heights Secondary School.
+      </p>
+      <p>
+        Currently, Dvij is in his third year of his undergraduate degree at the <a href={profile.education.url}>University of Waterloo</a> in the <a href="https://uwaterloo.ca/engineering/future-students/management-engineering">Management Engineering</a> program.{' '}
+        Management Engineering is often described as a combination of <a href="https://en.wikipedia.org/wiki/Software_engineering">software engineering</a> and <a href="https://en.wikipedia.org/wiki/Industrial_engineering">industrial engineering</a>, with the University of Waterloo's program being considered a pioneer in the modernization of the field<Cite n={wlooNews} />. Courses include Databases and Software Design, Probability and Statistics II, Algorithms and Data Structures, Modelling in Operations Research, Introduction to Machine Learning, and Organizational Behaviour<Cite n={wlooCalendar} />.
+      </p>
     </section>
 
     <section id="projects" aria-labelledby="projects-h">
