@@ -5,7 +5,7 @@ What is left. Items marked **(you)** need input from Dvij. Finished work is in t
 ## Content
 - [ ] **(you)** Final headline (current one is a draft, `headlineDraft: true` in profile.json)
 - [ ] **(you)** Fun facts and hobbies for the Visitor Center
-- [ ] **(you)** Square portrait for the infobox
+- [x] **(you)** Square portrait for the infobox
 - [ ] **(you)** Project screenshots for the CityScapes and Urban Marble panels
 - [ ] **(you)** Urban Marble stack: Mapbox or CesiumJS (`todo` flag in profile.json)
 - [ ] **(you)** Where you worked with each colleague in References
