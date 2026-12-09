@@ -112,7 +112,7 @@ export const HISTORY: Wing[] = [
   },
   {
     title: 'The 16-bit era (late 1980s to mid 1990s)',
-    personal: 'My first console was a Game Boy Advance. The design language of that era, with crisp pixel art, simple controls, and levels that teach you as you play, carried straight into the free browser games I grew up on.',
+    personal: 'My first console was a Game Boy Advance SP. The design language of that era, with crisp pixel art, simple controls, and levels that teach you as you play, carried straight into the free browser games I grew up on.',
     lines: [
       ['Engineering', 'Worlds were built from small reusable tiles and sprites, colours came from tight palettes, and whole games fit in a few megabytes or less. Tricks like the Super Nintendo\'s Mode 7 faked 3D depth on flat hardware.'],
       ['Product', [
