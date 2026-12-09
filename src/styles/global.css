@@ -1050,8 +1050,12 @@ blockquote p {
   color: #1f2328; /* stays dark on the yellow in dark mode too */
 }
 
-.refs li:target {
-  background: color-mix(in srgb, var(--accent) 35%, transparent);
+.refs li:target a {
+  /* Same glyph-hugging band as the Talk highlight, in the accent tint. */
+  --hl: color-mix(in srgb, var(--accent) 35%, transparent);
+  background: linear-gradient(var(--hl), var(--hl)) center / 100% 1.05em no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone; /* one band per line when the title wraps */
 }
 
 .wiki-foot {
