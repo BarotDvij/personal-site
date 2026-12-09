@@ -49,9 +49,9 @@ export function mountCity(root: HTMLElement): City {
   const walker = createWalker();
   const walkKeys = new Set<string>();
   let follow = true;
-  const INTRO = 2500;
-  // Share of the screen height the skyline fills when the fly-over starts.
-  const INTRO_FILL = 0.5;
+  const INTRO = 2700;
+  // Share of the map's width visible when the fly-over starts.
+  const INTRO_SPAN = 0.75;
   let intro = 0;
   let introPlayed = false;
   let district = -1;
@@ -497,7 +497,7 @@ export function mountCity(root: HTMLElement): City {
     if (!cityLayer || !skyLayer) return;
     const k = 1 - intro / INTRO;
     const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-    const z0 = Math.min(1, Math.max(viewW / (WORLD_W + 40), (viewH * INTRO_FILL) / WORLD_H));
+    const z0 = Math.min(1, viewW / (WORLD_W * INTRO_SPAN));
     const z = z0 + (1 - z0) * e;
     const c = WORLD_W / 2 + (camX + viewW / 2 - WORLD_W / 2) * e;
     ctx.fillStyle = palette.sky[0];
