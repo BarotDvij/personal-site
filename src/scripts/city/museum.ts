@@ -111,20 +111,6 @@ export const HISTORY: Wing[] = [
     colors: { w: '#c9c3b6', k: '#2a2233' },
   },
   {
-    title: 'The 16-bit era (late 1980s to mid 1990s)',
-    personal: 'My first console was a Game Boy Advance SP. The design language of that era, with crisp pixel art, simple controls, and levels that teach you as you play, carried straight into the free browser games I grew up on.',
-    lines: [
-      ['Engineering', 'Worlds were built from small reusable tiles and sprites, colours came from tight palettes, and whole games fit in a few megabytes or less. Tricks like the Super Nintendo\'s Mode 7 faked 3D depth on flat hardware.'],
-      ['Product', [
-        'Games taught you by letting you play, with tight controls and first levels designed so you learn without a manual.',
-        'A fixed hardware budget forced hard choices about what to keep and what to cut. That constraint became a style that games still borrow today.',
-      ]],
-    ],
-    links: [{ href: 'https://en.wikipedia.org/wiki/History_of_video_game_consoles_(fourth_generation)', label: 'Read the history' }],
-    art: ['........', '.kkkkkk.', 'kgkkkkrk', 'gggkkbkr', 'kgkkkkbk', '.kkkkkk.', '........', '........'],
-    colors: { k: '#5a5566', g: '#c9c3b6', r: '#e0302f', b: '#3b82f6' },
-  },
-  {
     title: 'Urban planning and walkable cities',
     personal: 'I love urban planning, walkable cities, and public transit, and that love is why this site is a city. Creators and organizations like City Beautiful, Strong Towns, and Not Just Bikes are a big part of how I got into it.',
     intro: 'The case for walkable cities is simple: daily life works better when it is reachable on foot, by bike, and by transit, not only by car.',
@@ -140,6 +126,20 @@ export const HISTORY: Wing[] = [
     ],
     art: ['........', 'yyyyyyyy', 'ywwywwyy', 'ywwywwyy', 'yyyyyyyy', 'yyyyyyyy', '.kk..kk.', 'gggggggg'],
     colors: { y: '#e8c547', w: '#9fd0ff', k: '#2a2233', g: '#5a5566' },
+  },
+  {
+    title: 'The 16-bit era (late 1980s to mid 1990s)',
+    personal: 'My first console was a Game Boy Advance SP, but I truly fell in love with the handheld experience with my next console, the Nintendo DSi, playing Mario Kart and Mario & Sonic at the Olympic Winter Games. The design language of that era, with crisp pixel art, simple controls, and levels that teach you as you play, carried straight into the free browser games I grew up on.',
+    lines: [
+      ['Engineering', 'Worlds were built from small reusable tiles and sprites, colours came from tight palettes, and whole games fit in a few megabytes or less. Tricks like the Super Nintendo\'s Mode 7 faked 3D depth on flat hardware.'],
+      ['Product', [
+        'Games taught you by letting you play, with tight controls and first levels designed so you learn without a manual.',
+        'A fixed hardware budget forced hard choices about what to keep and what to cut. That constraint became a style that games like Undertale still borrow today.',
+      ]],
+    ],
+    links: [{ href: 'https://en.wikipedia.org/wiki/History_of_video_game_consoles_(fourth_generation)', label: 'Read the history' }],
+    art: ['........', '.kkkkkk.', 'kgkkkkrk', 'gggkkbkr', 'kgkkkkbk', '.kkkkkk.', '........', '........'],
+    colors: { k: '#5a5566', g: '#c9c3b6', r: '#e0302f', b: '#3b82f6' },
   },
   {
     title: 'Inspiration for Site',
@@ -164,25 +164,26 @@ function pixelSvg(art: string[], colors: Record<string, string>) {
 const extLink = (l: { href: string; label: string }) =>
   `<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}<span class="ext" aria-label="(opens in a new tab)"> ↗</span></a>`;
 
-export function museumHtml() {
-  return `<p class="lead">The sites, games, and ideas behind this city. A love of urban planning, walkable cities, and public transit is the reason this site is a city at all, and the rest of it is built on the free web I grew up with.</p>
-    <h3>What inspires this web city</h3>
-    ${HISTORY.map(
-      (w) => `<section class="wing">
+const wingHtml = (w: Wing) => `<section class="wing">
         <span class="frame">${pixelSvg(w.art, w.colors)}</span>
         <div class="plaque"><strong>${esc(w.title)}</strong>${w.personal ? `<p class="why">${esc(w.personal)}</p>` : ''}${w.intro ? `<p class="intro">${esc(w.intro)}</p>` : ''}
           <dl>${w.lines.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${[v].flat().map((t, i, a) => (a.length > 1 ? `<p>${esc(t)}</p>` : esc(t))).join('')}</dd>`).join('')}</dl>
           <p class="links">${w.links.map(extLink).join(' ')}</p>
         </div>
-      </section>`,
-    ).join('')}
-    <h3>Favourite games</h3>
-    <p>The games that shaped this city's accessibility, optimization, and childlike creativity. No console growing up meant a lot of free browser games, and these are the ones that stuck.</p>
+      </section>`;
+
+export function museumHtml() {
+  return `<p class="lead">The sites, games, and ideas behind this city. A love of urban planning, walkable cities, and public transit is the reason this site is a city at all, and the rest of it is built on the free web I grew up with.</p>
+    <h3>What inspires this web city</h3>
+    ${HISTORY.slice(0, -1).map(wingHtml).join('')}
+    <h3>Favourite Browser Games</h3>
+    <p>The games that shaped this city's accessibility, optimization, and childlike creativity. I famously didn't own new consoles and games beyond the Game Boy and DSi growing up, so I played a lot of free browser games. They stayed simple enough for players of any skill level, and that accessibility has shaped how I think about design ever since. These are the ones that stuck.</p>
     <ul class="exhibits">${EXHIBITS.map(
       (e) => `<li class="exhibit">
         <span class="frame">${pixelSvg(e.art, e.colors)}</span>
         <span class="plaque"><strong>${esc(e.title)}</strong><br>${esc(e.note)}${e.link ? `<br>${extLink(e.link)}` : ''}</span>
       </li>`,
     ).join('')}</ul>
-    <p>Want to play instead? Games inspired by Snake, Minesweeper, Chat Noir, tennis, Tetris, Pac-Man, Duck Life, chess, and Tank Trouble are in the <button type="button" class="game-btn inline" data-goto="arcade">Arcade Hall</button>.</p>`;
+    <p>Want to play instead? Games inspired by Snake, Minesweeper, Chat Noir, tennis, Tetris, Pac-Man, Duck Life, chess, and Tank Trouble are in the <button type="button" class="game-btn inline" data-goto="arcade">Arcade Hall</button>.</p>
+    ${wingHtml(HISTORY[HISTORY.length - 1])}`;
 }
