@@ -473,6 +473,10 @@ html[data-mode='city'] body {
   padding-bottom: 2px;
   scroll-margin-top: 16px;
   display: flow-root; /* heading rule stops at the infobox instead of running under it */
+  /* Optical 1px nudge (see below) done with left, not a negative margin:
+     WebKit drops a flow-root box with a negative margin below the float. */
+  position: relative;
+  left: -1px;
 }
 
 .article h3 {
@@ -484,7 +488,6 @@ html[data-mode='city'] body {
    against the rail, so they overshoot 1px to the left (the green city notice box stays put). Auto-width blocks grow on
    the left only, so the right edge stays put. Bulleted text is left alone. */
 .article h1,
-.article h2,
 .article h3,
 .article .from,
 .article > .lead,
