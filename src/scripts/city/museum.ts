@@ -11,9 +11,9 @@ interface Exhibit {
 
 export const EXHIBITS: Exhibit[] = [
   {
-    title: 'Super Mario',
+    title: 'Super Mario Bros. 3',
     note: 'One of the first games I ever played. The green warp pipes that carry you around this city are a tribute.',
-    link: { href: 'https://en.wikipedia.org/wiki/Super_Mario_Bros.', label: 'Read about it' },
+    link: { href: 'https://en.wikipedia.org/wiki/Super_Mario_Bros._3', label: 'Read about it' },
     art: ['gggggggg', 'gGGggggg', 'gGGggggg', '.gGggg..', '.gGggg..', '.gGggg..', '.gGggg..', '.gGggg..'],
     colors: { g: '#008c00', G: '#a4cb0e' },
   },
@@ -112,7 +112,7 @@ export const HISTORY: Wing[] = [
   },
   {
     title: 'The 16-bit era (late 1980s to mid 1990s)',
-    personal: 'My first console was a Game Boy. The design language of that era, with crisp pixel art, simple controls, and levels that teach you as you play, carried straight into the free browser games I grew up on.',
+    personal: 'My first console was a Game Boy Advance. The design language of that era, with crisp pixel art, simple controls, and levels that teach you as you play, carried straight into the free browser games I grew up on.',
     lines: [
       ['Engineering', 'Worlds were built from small reusable tiles and sprites, colours came from tight palettes, and whole games fit in a few megabytes or less. Tricks like the Super Nintendo\'s Mode 7 faked 3D depth on flat hardware.'],
       ['Product', [
@@ -142,7 +142,7 @@ export const HISTORY: Wing[] = [
     colors: { y: '#e8c547', w: '#9fd0ff', k: '#2a2233', g: '#5a5566' },
   },
   {
-    title: 'What this city borrows',
+    title: 'Inspiration for Site',
     intro: 'All three proved that limits can drive great work, and that the best things can be free for everyone.',
     lines: BUILT,
     links: [{ href: 'https://en.wikipedia.org/wiki/Free_content', label: 'About free content' }],
