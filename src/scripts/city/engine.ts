@@ -49,7 +49,7 @@ export function mountCity(root: HTMLElement): City {
   const walker = createWalker();
   const walkKeys = new Set<string>();
   let follow = true;
-  const INTRO = 2700;
+  const INTRO = 2400;
   // Share of the map's width visible when the fly-over starts.
   const INTRO_SPAN = 0.75;
   let intro = 0;
