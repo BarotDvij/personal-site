@@ -6,7 +6,7 @@ A running list of the personal threads woven into this site. Material for the la
 
 ### Efficiency as a value
 Modern software is bloated (it takes more computing power to run Chrome than it did to land on the moon). 16-bit games and Wikipedia are both famous for doing a lot with very little, so the site copies their discipline:
-- The Wiki ships about 2 KB of JavaScript. The City adds about 15 KB, and only when you open it.
+- The Wiki ships about 3.5 KB of JavaScript gzipped. The City adds about 35 KB, and only when you open it.
 - The whole city is drawn in code. No sprite sheets, no audio files (sound effects are synthesized).
 - 60 fps even on a CPU slowed 6x. Lighthouse 99 to 100 across the board.
 - It's a static site on a CDN, so it handles any number of visitors with no server to fall over.

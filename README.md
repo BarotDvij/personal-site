@@ -67,8 +67,4 @@ Import the repo at [vercel.com/new](https://vercel.com/new). Astro is detected a
 
 ## Webring
 
-To join [uwaterloo.network](https://www.uwaterloo.network), open a PR to `Shayaan-Azeem/waterloo.network` adding a 400×400 photo and an entry in `src/data/members.ts`. Once merged, put their widget in the footer slot (`[data-webring-slot]` in `Wiki.astro`):
-
-```html
-<script src="https://uwaterloo.network/embed.js" data-webring data-user="your-id"></script>
-```
+To join [uwaterloo.network](https://www.uwaterloo.network), follow the steps in [`docs/WEBRING.md`](docs/WEBRING.md).

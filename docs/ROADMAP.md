@@ -9,5 +9,4 @@ Everything planned for v1 and v2 (the arcade, character, museum, fly-over) is bu
 - **Credit the originals by name.** Each game gets a generic title plus a plain-text credit line. Names in plain text only: no logos, and nothing that suggests the game is official or endorsed.
 
 ## Ideas not built yet
-- NPC inspired by Sans (our own skeleton character) who talks to visitors
 - Walk the underground pipes as a second layer
