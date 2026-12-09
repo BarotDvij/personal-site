@@ -176,7 +176,7 @@ export function museumHtml() {
   return `<p class="lead">The sites, games, and ideas behind this city. A love of urban planning, walkable cities, and public transit is the reason this site is a city at all, and the rest of it is built on the free web I grew up with.</p>
     <h3>What inspires this web city</h3>
     ${HISTORY.slice(0, -1).map(wingHtml).join('')}
-    <h3>Favourite Browser Games</h3>
+    <h3>Favourite Games</h3>
     <p>The games that shaped this city's accessibility, optimization, and childlike creativity. I famously didn't own new consoles and games beyond the Game Boy and DSi growing up, so I played a lot of free browser games. They stayed simple enough for players of any skill level, and that accessibility has shaped how I think about design ever since. These are the ones that stuck.</p>
     <ul class="exhibits">${EXHIBITS.map(
       (e) => `<li class="exhibit">
