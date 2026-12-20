@@ -527,12 +527,12 @@ function drawStructure(ctx: Ctx, s: Structure, p: Palette) {
     case 'library': {
       const body = shade('#d9c9a8', p);
       for (let i = 0; i < 3; i++) rect(ctx, x + i * 3, GROUND - 3 - i * 3, w - i * 6, 3, shade('#b8a888', p));
-      box(ctx, x + 8, top + 18, w - 16, h - 27, body, p);
-      for (let i = 0; i < 10; i++) rect(ctx, x + 6 + i * 4, top + 18 - i * 2, w - 12 - i * 8, 2, body);
-      rect(ctx, x + 6, top + 17, w - 12, 2, p.outline);
-      for (let i = 0; i < 4; i++) rect(ctx, x + 16 + i * ((w - 38) / 3), top + 19, 5, h - 29, shade('#f4ecd8', p));
+      box(ctx, x + 8, top + 14, w - 16, h - 23, body, p);
+      for (let i = 0; i < 8; i++) rect(ctx, x + 6 + i * 3, top + 14 - i * 2, w - 12 - i * 6, 2, body);
+      rect(ctx, x + 6, top + 13, w - 12, 2, p.outline);
+      for (let i = 0; i < 4; i++) rect(ctx, x + 12 + i * ((w - 30) / 3), top + 15, 5, h - 25, shade('#f4ecd8', p));
       door(ctx, cx, 10, 14, shade('#5a4030', p), GROUND - 9); // top of the steps
-      sign(ctx, label, cx, top + 20, '#2f6fd6', '#ffffff', p);
+      sign(ctx, label, cx, top + 16, '#2f6fd6', '#ffffff', p);
       break;
     }
     case 'watertower': {
