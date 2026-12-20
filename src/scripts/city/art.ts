@@ -538,8 +538,8 @@ function drawStructure(ctx: Ctx, s: Structure, p: Palette) {
     case 'watertower': {
       // The hit box runs up to the tip of the funnel, so the tank itself sits 6px below `top`.
       const tk = top + 6;
-      rect(ctx, x + 6, GROUND - 46, 2, 46, p.lamp);
-      rect(ctx, x + w - 8, GROUND - 46, 2, 46, p.lamp);
+      rect(ctx, x + 6, GROUND - 53, 2, 53, p.lamp);
+      rect(ctx, x + w - 8, GROUND - 53, 2, 53, p.lamp);
       for (let yy = GROUND - 40; yy < GROUND; yy += 12) rect(ctx, x + 6, yy, w - 12, 1, p.lamp);
       box(ctx, x, tk, w, 52, shade('#3b82f6', p), p);
       rect(ctx, x + 2, tk + 2, 3, 46, shade('#7fb0ff', p));
