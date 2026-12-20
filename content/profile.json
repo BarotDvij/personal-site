@@ -127,7 +127,7 @@
         "dev",
         "data"
       ],
-      "summary": "Built an LLM-powered data ingestion tool for an agentic ERP.",
+      "summary": "Built an LLM-powered data ingestion tool for an agentic ERP, raising routing accuracy from 68% →99% across non-deterministic model outputs.",
       "bullets": [
         "Built an LLM-powered ingestion tool in Next.js and TypeScript converting 4 file formats into structured warehouse tables",
         "Engineered a routing agent on the Anthropic API that decides whether to reuse or generate a table, and at what grain",
