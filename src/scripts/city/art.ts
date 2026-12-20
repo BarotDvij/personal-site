@@ -1490,7 +1490,7 @@ export function drawBeacons(ctx: Ctx, t: number, originX: number, offsetY: numbe
   const tops: [number, number][] = [];
   for (const s of STRUCTURES) {
     if (s.kind === 'tower') tops.push([s.x + s.w / 2, GROUND - s.h - 17]);
-    if (s.kind === 'glass') tops.push([s.x + s.w / 2, GROUND - s.h - 13]);
+    if (s.kind === 'glass') tops.push([s.x + 24, GROUND - s.h - 14]); // KnowIdea's antenna is the column at s.x + 24, 12px tall
     if (s.kind === 'hq') tops.push([s.x + 16, GROUND - s.h - 2], [s.x + s.w - 16, GROUND - s.h - 2]);
     if (s.kind === 'marble') tops.push([s.x + s.w / 2 - 1, GROUND - s.h - 7]);
     if (s.kind === 'lab') tops.push([s.x + s.w / 2 - 1, GROUND - s.h + 1]);
