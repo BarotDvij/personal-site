@@ -43,7 +43,7 @@
       ]
     },
     {
-      "value": "68% → 97%",
+      "value": "68% → 99%",
       "label": "routing accuracy via an eval harness",
       "lenses": [
         "ai",
@@ -127,9 +127,8 @@
       ],
       "summary": "Built an LLM-powered data ingestion tool for an agentic ERP, raising routing accuracy from 68% → 99% across non-deterministic model outputs.",
       "bullets": [
-        "Built an LLM-powered ingestion tool in Next.js and TypeScript converting 4 file formats into structured warehouse tables",
         "Engineered a routing agent on the Anthropic API that decides whether to reuse or generate a table, and at what grain",
-        "Built an evaluation harness over 38 labelled cases, raising routing accuracy from 68% → 97%",
+        "Built an evaluation harness over 38 labelled cases to measure routing accuracy",
         "Implemented staging tables, merge writes, and upserts in AWS Glue PySpark, validated by 151 unit tests",
         "Prevented hallucinated records by resolving references by name and rejecting non-matches",
         "Deployed on AWS ECS with multi-tenant schema isolation and daily ingestion across Airbyte, DocumentDB, and RDS"
