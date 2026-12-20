@@ -1487,15 +1487,15 @@ export function drawPackets(ctx: Ctx, paths: PreparedPath[], t: number, perPath:
 export function drawBeacons(ctx: Ctx, t: number, originX: number, offsetY: number, p: Palette) {
   const on = Math.floor(t / 600) % 2 === 0;
   if (!on) return;
-  const tops: [number, number][] = [];
+  const tops: [number, number, number?][] = [];
   for (const s of STRUCTURES) {
     if (s.kind === 'tower') tops.push([s.x + s.w / 2, GROUND - s.h - 17]);
     if (s.kind === 'glass') tops.push([s.x + 24, GROUND - s.h - 14]); // KnowIdea's antenna is the column at s.x + 24, 12px tall
     if (s.kind === 'hq') tops.push([s.x + 16, GROUND - s.h - 2], [s.x + s.w - 16, GROUND - s.h - 2]);
-    if (s.kind === 'marble') tops.push([s.x + s.w / 2 - 1, GROUND - s.h - 7]);
+    if (s.kind === 'marble') tops.push([s.x + s.w / 2 - 1, GROUND - s.h - 12, 2]); // 2px mast, so a 2px light sits exactly on it
     if (s.kind === 'lab') tops.push([s.x + s.w / 2 - 1, GROUND - s.h + 1]);
   }
-  for (const [x, y] of tops) rect(ctx, x + originX - 1, y + offsetY, 3, 2, p.night ? '#ff5a5a' : '#e33b3b');
+  for (const [x, y, w = 3] of tops) rect(ctx, x + originX - (w === 3 ? 1 : 0), y + offsetY, w, 2, p.night ? '#ff5a5a' : '#e33b3b');
 }
 
 // Welcome ribbon geometry, shared by the baked banner and its live shine.
