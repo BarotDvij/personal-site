@@ -88,7 +88,6 @@
       ],
       "summary": "Led 0 -> 1 product development on an agentic product ops app for enterprise client Hauser Industries through Communitech's AI@WORK program, cutting order processing from 35 → 11 minutes by automating purchase-order drafts, AI images, and e-commerce listings.",
       "bullets": [
-        "Led product development of a fullstack agentic application automating purchase-order drafts, AI image generation, and e-commerce listings for enterprise client Hauser Industries",
         "Co-built it in React, TypeScript, Python, and PostgreSQL on a team of 2, integrating Faire, Brightpearl ERP, and Shopify over GraphQL and REST",
         "Ran process discovery to turn manual workflows into a PRD with functional specs, business rules, and acceptance criteria",
         "Embedded model-driven classification and image generation with human-in-the-loop checkpoints",
