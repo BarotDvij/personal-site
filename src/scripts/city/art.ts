@@ -694,10 +694,6 @@ function drawStructure(ctx: Ctx, s: Structure, p: Palette) {
       const hallW = w - 40, belt = GROUND - 10, bt = top + 18; // the stacks rise 18px above the hall
       box(ctx, x, bt + 26, hallW, h - 44, shade('#6f6252', p), p);
       for (let yy = bt + 30; yy < GROUND - 2; yy += 5) rect(ctx, x + 1, yy, hallW - 2, 1, shade('#5e5244', p));
-      for (let i = 0; i < hallW; i += 20) {
-        for (let k = 0; k < 12; k++) rect(ctx, x + i + k, bt + 26 - k, 1, k, shade('#8a7c68', p));
-        rect(ctx, x + i + 12, bt + 14, 1, 12, p.outline);
-      }
       // Smokestacks of different heights with warning bands
       for (const [sx, sh] of [[x + 6, 44], [x + 22, 32]] as const) {
         box(ctx, sx, bt + 26 - sh, 8, sh, shade('#9aa3ad', p), p);
