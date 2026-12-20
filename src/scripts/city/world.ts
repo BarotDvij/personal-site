@@ -86,12 +86,12 @@ export const STRUCTURES: Structure[] = [
   { id: 'warp-2', label: 'Warp pipe', kind: 'warp', x: 694, w: 22, h: 26, district: 'data', ref: { type: 'warp', to: 2 } },
 
   // Downtown
-  { id: 'knowidea', label: 'KnowIdea Research HQ', kind: 'glass', x: 754, w: 52, h: 161, district: 'ai', ref: { type: 'role', org: 'KnowIdea Inc.' }, text: ['KNOWIDEA'], riser: 778, tagAt: 0.5 },
-  { id: 'marble', label: 'Urban Marble Tower', kind: 'marble', x: 834, w: 48, h: 160, district: 'ai', ref: { type: 'project', name: 'Urban Marble' }, text: ['1ST'], riser: 858, tagAt: 0.5 },
-  { id: 'patio', label: 'Pipe Muncher GAME', kind: 'patio', x: 896, w: 48, h: 28, district: 'ai', ref: { type: 'game', id: 'muncher' } },
-  { id: 'ecoeats', label: 'Eco Eats Restaurant', kind: 'restaurant', x: 946, w: 84, h: 60, district: 'ai', ref: { type: 'project', name: 'Eco Eats Advisor' }, text: ['ECO EATS'], riser: 988 },
-  { id: 'golime', label: 'Go Lime HQ', kind: 'mediahq', x: 1058, w: 80, h: 151, district: 'ai', ref: { type: 'role', org: 'Go Lime Inc.' }, text: ['GO LIME'], riser: 1098 },
-  { id: 'altaml', label: 'AltaML x Communitech for Hauser Industries', kind: 'hq', x: 1164, w: 160, h: 174, district: 'ai', ref: { type: 'role', org: 'AltaML Inc.' }, text: ['ALTAML', 'COMMUNITECH'], riser: 1244, tagAt: 0.5 },
+  { id: 'altaml', label: 'AltaML x Communitech for Hauser Industries', kind: 'hq', x: 754, w: 160, h: 174, district: 'ai', ref: { type: 'role', org: 'AltaML Inc.' }, text: ['ALTAML', 'COMMUNITECH'], riser: 834, tagAt: 0.5 },
+  { id: 'patio', label: 'Pipe Muncher GAME', kind: 'patio', x: 928, w: 48, h: 28, district: 'ai', ref: { type: 'game', id: 'muncher' } },
+  { id: 'ecoeats', label: 'Eco Eats Restaurant', kind: 'restaurant', x: 978, w: 84, h: 60, district: 'ai', ref: { type: 'project', name: 'Eco Eats Advisor' }, text: ['ECO EATS'], riser: 1020 },
+  { id: 'golime', label: 'Go Lime HQ', kind: 'mediahq', x: 1090, w: 80, h: 151, district: 'ai', ref: { type: 'role', org: 'Go Lime Inc.' }, text: ['GO LIME'], riser: 1130 },
+  { id: 'knowidea', label: 'KnowIdea Research HQ', kind: 'glass', x: 1196, w: 52, h: 161, district: 'ai', ref: { type: 'role', org: 'KnowIdea Inc.' }, text: ['KNOWIDEA'], riser: 1220, tagAt: 0.5 },
+  { id: 'marble', label: 'Urban Marble Tower', kind: 'marble', x: 1276, w: 48, h: 160, district: 'ai', ref: { type: 'project', name: 'Urban Marble' }, text: ['1ST'], riser: 1300, tagAt: 0.5 },
   { id: 'warp-3', label: 'Warp pipe', kind: 'warp', x: 1344, w: 22, h: 26, district: 'ai', ref: { type: 'warp', to: 3 } },
 
   // City Square
