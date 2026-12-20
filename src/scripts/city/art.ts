@@ -1183,7 +1183,9 @@ function drawStreet(ctx: Ctx, p: Palette) {
     const mid = Math.round(gapStart + gap / 2);
     // Overrides: no tree between GenLedge and Super.com, nothing between Swap Robotics and the warp pipe, nothing between Urban Marble and its warp pipe, the Hall of Fame and its warp pipe, or City Hall and the park sign (the sign lights up at night instead), a lamp (not a tree) between the arcade and museum, between the warp pipe and AltaML, between Go Lime and KnowIdea, and between KnowIdea and Urban Marble, and a tree after AltaML and after Eco Eats.
     if (s.id === 'genledge' || s.id === 'swap' || s.id === 'marble' || s.id === 'halloffame' || s.id === 'cityhall') return;
-    if (s.id === 'altaml' || s.id === 'ecoeats') tree(ctx, mid - 5, p, 1);
+    // The trees that bracket the Pipe Muncher and Eco Eats pair travel with them, so the group sits centred between Communitech and Go Lime.
+    if (s.id === 'altaml') tree(ctx, next!.x - 12, p, 1);
+    else if (s.id === 'ecoeats') tree(ctx, gapStart + 9, p, 1);
     else if (i % 2 || s.id === 'arcade' || s.id === 'warp-2' || s.id === 'golime' || s.id === 'knowidea') lamp(ctx, mid, p);
     else tree(ctx, mid - 5, p, 1);
   });

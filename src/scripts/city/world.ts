@@ -87,8 +87,8 @@ export const STRUCTURES: Structure[] = [
 
   // Downtown
   { id: 'altaml', label: 'AltaML x Communitech for Hauser Industries', kind: 'hq', x: 754, w: 160, h: 174, district: 'ai', ref: { type: 'role', org: 'AltaML Inc.' }, text: ['ALTAML', 'COMMUNITECH'], riser: 834, tagAt: 0.5 },
-  { id: 'patio', label: 'Pipe Muncher GAME', kind: 'patio', x: 928, w: 48, h: 28, district: 'ai', ref: { type: 'game', id: 'muncher' } },
-  { id: 'ecoeats', label: 'Eco Eats Restaurant', kind: 'restaurant', x: 978, w: 84, h: 60, district: 'ai', ref: { type: 'project', name: 'Eco Eats Advisor' }, text: ['ECO EATS'], riser: 1020 },
+  { id: 'patio', label: 'Pipe Muncher GAME', kind: 'patio', x: 931, w: 48, h: 28, district: 'ai', ref: { type: 'game', id: 'muncher' } },
+  { id: 'ecoeats', label: 'Eco Eats Restaurant', kind: 'restaurant', x: 981, w: 84, h: 60, district: 'ai', ref: { type: 'project', name: 'Eco Eats Advisor' }, text: ['ECO EATS'], riser: 1023 },
   { id: 'golime', label: 'Go Lime HQ', kind: 'mediahq', x: 1090, w: 80, h: 151, district: 'ai', ref: { type: 'role', org: 'Go Lime Inc.' }, text: ['GO LIME'], riser: 1130 },
   { id: 'knowidea', label: 'KnowIdea Research HQ', kind: 'glass', x: 1196, w: 52, h: 161, district: 'ai', ref: { type: 'role', org: 'KnowIdea Inc.' }, text: ['KNOWIDEA'], riser: 1220, tagAt: 0.5 },
   { id: 'marble', label: 'Urban Marble Tower', kind: 'marble', x: 1276, w: 48, h: 160, district: 'ai', ref: { type: 'project', name: 'Urban Marble' }, text: ['1ST'], riser: 1300, tagAt: 0.5 },
