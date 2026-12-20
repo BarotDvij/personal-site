@@ -776,7 +776,7 @@ function drawStructure(ctx: Ctx, s: Structure, p: Palette) {
       const steel = shade('#9aa3ad', p), dark = shade('#4a5260', p);
       // Chute from the bottom of the lake's tank down over the bed.
       const chuteX = x + 21;
-      rect(ctx, x + w + 3, GROUND - 44, 3, 18, dark);
+      rect(ctx, x + w + 3, GROUND - 51, 3, 25, dark);
       rect(ctx, chuteX, GROUND - 28, x + w + 6 - chuteX, 3, dark);
       rect(ctx, chuteX, GROUND - 25, 3, 3, dark);
       rect(ctx, chuteX + 1, GROUND - 27, x + w + 4 - chuteX, 1, steel);
