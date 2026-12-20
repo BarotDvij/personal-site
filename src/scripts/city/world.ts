@@ -107,7 +107,7 @@ export const STRUCTURES: Structure[] = [
   { id: 'chess', label: 'Chess GAME', kind: 'chesstable', x: 2096, w: 28, h: 16, district: 'civic', ref: { type: 'game', id: 'chess' }, tagGapScale: 0.5 },
   { id: 'cityscapes', label: 'CityScapes Park', kind: 'park', x: 2130, w: 76, h: 44, district: 'civic', ref: { type: 'project', name: 'CityScapes' }, text: ['CITYSCAPES'] },
   { id: 'pond', label: 'Duck Flight GAME', kind: 'pond', x: 2206, w: 46, h: 27, district: 'civic', ref: { type: 'game', id: 'duck' } },
-  { id: 'library', label: 'Learning Technique Library', kind: 'library', x: 2282, w: 96, h: 74, district: 'civic', ref: { type: 'project', name: 'Learning Technique Recommendation Engine' }, text: ['LIBRARY'], riser: 2330 },
+  { id: 'library', label: 'Learning Technique Library', kind: 'library', x: 2287, w: 72, h: 56, district: 'civic', ref: { type: 'project', name: 'Learning Technique Recommendation Engine' }, text: ['LIBRARY'], riser: 2335 },
   { id: 'sevenafter', label: 'SevenAfter School', kind: 'school', x: 2394, w: 96, h: 94, district: 'civic', ref: { type: 'role', org: 'SevenAfter Technologies' }, text: ['SEVENAFTER'] },
   { id: 'warp-5', label: 'Warp pipe', kind: 'warp', x: 2512, w: 22, h: 26, district: 'civic', ref: { type: 'warp', to: 5 } },
 
