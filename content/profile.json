@@ -87,7 +87,7 @@
         "dev"
       ],
       "now": "building an agentic product operations application for an enterprise client through Communitech's <a href=\"https://www.communitech.ca/programs/ai-at-work/\">AI@WORK program</a>",
-      "summary": "Leads 0 -> 1 product development on an agentic product ops app for enterprise client Hauser Industries through Communitech's AI@WORK program.",
+      "summary": "Led 0 -> 1 product development on an agentic product ops app for enterprise client Hauser Industries through Communitech's AI@WORK program, cutting order processing from 35 → 11 minutes by automating purchase-order drafts, AI images, and e-commerce listings.",
       "bullets": [
         "Led product development of a fullstack agentic application automating purchase-order drafts, AI image generation, and e-commerce listings for enterprise client Hauser Industries",
         "Co-built it in React, TypeScript, Python, and PostgreSQL on a team of 2, integrating Faire, Brightpearl ERP, and Shopify over GraphQL and REST",
@@ -127,7 +127,7 @@
         "dev",
         "data"
       ],
-      "summary": "Built an LLM-powered data ingestion tool for an agentic ERP, raising routing accuracy from 68% →99% across non-deterministic model outputs.",
+      "summary": "Built an LLM-powered data ingestion tool for an agentic ERP, raising routing accuracy from 68% → 99% across non-deterministic model outputs.",
       "bullets": [
         "Built an LLM-powered ingestion tool in Next.js and TypeScript converting 4 file formats into structured warehouse tables",
         "Engineered a routing agent on the Anthropic API that decides whether to reuse or generate a table, and at what grain",
