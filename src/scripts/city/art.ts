@@ -77,7 +77,7 @@ export const PALETTES: Record<'day' | 'night', Palette> = {
 function shade(hex: string, p: Palette) {
   if (!p.night) return hex;
   const n = parseInt(hex.slice(1), 16);
-  const mix = (c: number, t: number) => Math.round(c * 0.55 + t * 0.45);
+  const mix = (c: number, t: number) => Math.round(c * 0.6 + t * 0.4);
   const r = mix(n >> 16, 0x0b), g = mix((n >> 8) & 255, 0x15), b = mix(n & 255, 0x38);
   return `#${((r << 16) | (g << 8) | b).toString(16).padStart(6, '0')}`;
 }
