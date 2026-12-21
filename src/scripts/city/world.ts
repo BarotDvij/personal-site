@@ -81,14 +81,14 @@ export const STRUCTURES: Structure[] = [
   // Industrial Zone
   { id: 'truck', label: 'Block Stack GAME', kind: 'loadtruck', x: 206, w: 32, h: 20, district: 'data', ref: { type: 'game', id: 'blocks' } },
   { id: 'lake', label: 'Data Lake: pipelines', kind: 'watertower', x: 240, w: 36, h: 109, district: 'data', ref: { type: 'pipelines' }, text: ['DATA', 'LAKE'], riser: 258 },
-  { id: 'genledge', label: 'GenLedge Data Refinery', kind: 'refinery', x: 296, w: 120, h: 100, district: 'data', ref: { type: 'role', org: 'GenLedge' }, text: ['GENLEDGE'], riser: 356, tagLeft: 40 / 120, tagTop: 44 },
+  { id: 'genledge', label: 'GenLedge Data Refinery', kind: 'refinery', x: 296, w: 120, h: 100, district: 'data', ref: { type: 'role', org: 'GenLedge' }, text: ['GENLEDGE'], riser: 356, tagLeft: 40 / 120, tagTop: 46 },
   { id: 'super', label: 'Super.com Warehouse', kind: 'warehouse', x: 432, w: 117, h: 62, district: 'data', ref: { type: 'role', org: 'Super.com' }, text: ['SUPER.COM'], riser: 491 },
   { id: 'mower', label: 'Lawn Sweeper GAME', kind: 'lawn', x: 566, w: 40, h: 14, district: 'data', ref: { type: 'game', id: 'sweeper' } },
   { id: 'swap', label: 'Swap Robotics Showroom', kind: 'showroom', x: 606, w: 70, h: 62, district: 'data', ref: { type: 'role', org: 'Swap Robotics' }, text: ['SWAP ROBOTICS'] },
   { id: 'warp-2', label: 'Warp pipe', kind: 'warp', x: 694, w: 22, h: 26, district: 'data', ref: { type: 'warp', to: 2 } },
 
   // Downtown
-  { id: 'altaml', label: 'AltaML x Communitech for Hauser Industries', kind: 'hq', x: 754, w: 160, h: 174, district: 'ai', ref: { type: 'role', org: 'AltaML Inc.' }, text: ['ALTAML', 'COMMUNITECH'], riser: 834, tagAt: 0.5 },
+  { id: 'altaml', label: 'AltaML x Communitech for Hauser Industries', kind: 'hq', x: 754, w: 160, h: 174, district: 'ai', ref: { type: 'role', org: 'AltaML Inc.' }, text: ['ALTAML', 'COMMUNITECH'], riser: 834, tagTop: 174 - 48 - 22 },
   { id: 'patio', label: 'Pipe Muncher GAME', kind: 'patio', x: 931, w: 48, h: 28, district: 'ai', ref: { type: 'game', id: 'muncher' } },
   { id: 'ecoeats', label: 'Eco Eats Restaurant', kind: 'restaurant', x: 981, w: 84, h: 60, district: 'ai', ref: { type: 'project', name: 'Eco Eats Advisor' }, text: ['ECO EATS'], riser: 1023 },
   { id: 'golime', label: 'Go Lime HQ', kind: 'mediahq', x: 1090, w: 80, h: 151, district: 'ai', ref: { type: 'role', org: 'Go Lime Inc.' }, text: ['GO LIME'], riser: 1130 },
