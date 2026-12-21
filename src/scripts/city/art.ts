@@ -407,12 +407,12 @@ function drawStructure(ctx: Ctx, s: Structure, p: Palette) {
     case 'hall': {
       const t = top + 4; // flag sits 4px above the old box top, so the hit box (h: 108) now includes it
       const body = shade('#ece4d2', p), dark = shade('#b9ae96', p);
-      box(ctx, x, GROUND - 8, w, 8, dark, p);
-      box(ctx, x + 6, t + 34, w - 12, h - 46, body, p);
+      for (let i = 0; i < 3; i++) rect(ctx, x + i * 3, GROUND - 3 - i * 3, w - i * 6, 3, dark); // library-style steps
+      box(ctx, x + 6, t + 34, w - 12, h - 47, body, p);
       for (let i = 0; i < 6; i++) {
         const colX = x + 14 + i * ((w - 34) / 5);
-        rect(ctx, colX, t + 40, 6, h - 54, shade('#fffaf0', p));
-        rect(ctx, colX + 5, t + 40, 1, h - 54, dark);
+        rect(ctx, colX, t + 40, 6, h - 55, shade('#fffaf0', p));
+        rect(ctx, colX + 5, t + 40, 1, h - 55, dark);
       }
       for (let i = 0; i < 14; i++) rect(ctx, x + 2 + i * 4, t + 34 - i * 1.5, w - 4 - i * 8, 2, i === 0 ? dark : body);
       rect(ctx, x + 2, t + 32, w - 4, 3, p.outline);
@@ -526,12 +526,12 @@ function drawStructure(ctx: Ctx, s: Structure, p: Palette) {
     }
     case 'library': {
       const body = shade('#d9c9a8', p);
-      for (let i = 0; i < 3; i++) rect(ctx, x + i * 3, GROUND - 3 - i * 3, w - i * 6, 3, shade('#b8a888', p));
-      box(ctx, x + 8, top + 14, w - 16, h - 23, body, p);
+      box(ctx, x, GROUND - 8, w, 8, shade('#b8a888', p), p); // slab base like City Hall
+      box(ctx, x + 8, top + 14, w - 16, h - 22, body, p);
       for (let i = 0; i < 8; i++) rect(ctx, x + 6 + i * 3, top + 14 - i * 2, w - 12 - i * 6, 2, body);
       rect(ctx, x + 6, top + 13, w - 12, 2, p.outline);
-      for (let i = 0; i < 4; i++) rect(ctx, x + 12 + i * ((w - 30) / 3), top + 15, 5, h - 25, shade('#f4ecd8', p));
-      door(ctx, cx, 10, 14, shade('#5a4030', p), GROUND - 9); // top of the steps
+      for (let i = 0; i < 4; i++) rect(ctx, x + 12 + i * ((w - 30) / 3), top + 15, 5, h - 24, shade('#f4ecd8', p));
+      door(ctx, cx, 10, 14, shade('#5a4030', p), GROUND - 8); // top of the slab
       sign(ctx, label, cx, top + 16, '#2f6fd6', '#ffffff', p);
       break;
     }
