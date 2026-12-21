@@ -131,7 +131,7 @@ function box(ctx: Ctx, x: number, y: number, w: number, h: number, fill: string,
 function windows(
   ctx: Ctx, p: Palette, r: () => number,
   x: number, y: number, w: number, h: number,
-  ww = 4, wh = 5, gx = 3, gy = 4,
+  ww = 4, wh = 5, gx = 3, gy = 4, allOff = false,
 ) {
   const cols = Math.max(1, Math.floor((w + gx) / (ww + gx)));
   const rows = Math.max(1, Math.floor((h + gy) / (wh + gy)));
@@ -140,7 +140,7 @@ function windows(
     for (let i = 0; i < cols; i++) {
       const wx = ox + i * (ww + gx), wy = y + j * (wh + gy);
       if (p.night) {
-        rect(ctx, wx, wy, ww, wh, r() < 0.55 ? p.lit : p.unlit);
+        rect(ctx, wx, wy, ww, wh, !allOff && r() < 0.55 ? p.lit : p.unlit);
       } else {
         rect(ctx, wx, wy, ww, wh, p.glass[0]);
         rect(ctx, wx, wy, ww - 1, 1, p.glass[1]);
@@ -588,7 +588,7 @@ function drawStructure(ctx: Ctx, s: Structure, p: Palette) {
       rect(ctx, scx - 4, GROUND - 70, 8, 8, '#fff6dc');
       rect(ctx, scx, GROUND - 69, 1, 4, p.outline);
       rect(ctx, scx, GROUND - 66, 3, 1, p.outline);
-      windows(ctx, p, r, sx + 6, GROUND - 40, sw - 12, 22, 6, 5, 4, 4);
+      windows(ctx, p, r, sx + 6, GROUND - 40, sw - 12, 22, 6, 5, 4, 4, true); // lights off at night
       door(ctx, scx, 12, 14, shade('#5a4030', p));
       const pole = shade('#e8a33a', p);
       for (let i = 0; i <= 4; i++) rect(ctx, x + 4 + i * ((w - 40) / 4), GROUND - 78, 2, 78, pole);
@@ -623,7 +623,7 @@ function drawStructure(ctx: Ctx, s: Structure, p: Palette) {
           if (row === 1 && i === 2) continue;
           const wx = x + 8 + i * ((w - 24) / 4), wy = t + 36 + row * 16;
           rect(ctx, wx - 1, wy - 1, 10, 10, trim);
-          rect(ctx, wx, wy, 8, 8, p.night ? (i % 2 ? p.lit : p.unlit) : p.glass[0]);
+          rect(ctx, wx, wy, 8, 8, p.night ? p.unlit : p.glass[0]);
           rect(ctx, wx + 4, wy, 1, 8, trim);
         }
       rect(ctx, cx - 9, GROUND - 4, 18, 4, shade('#b9ae96', p));
