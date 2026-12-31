@@ -49,6 +49,8 @@ To move or add a building, edit `STRUCTURES` in [`src/scripts/city/world.ts`](sr
 | City engine (camera, input, loop) | `src/scripts/city/engine.ts` |
 | City pixel art (drawn in code) | `src/scripts/city/art.ts` |
 | City map | `src/scripts/city/world.ts` |
+| Arcade (game window, game list, games) | `src/scripts/arcade/shell.ts`, `src/scripts/arcade/catalog.ts`, `src/scripts/arcade/games/` |
+| Museum exhibits | `src/scripts/city/museum.ts` |
 | Settings (view, theme, motion, sound) | `src/components/Settings.astro`, `src/scripts/prefs.ts` |
 | Chiptune sound effects | `src/scripts/sfx.ts` |
 | Adaptive quality | `src/scripts/quality.ts` |
