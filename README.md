@@ -35,7 +35,7 @@ Change `content/profile.json` and both modes update.
 
 ### Tests
 
-`npm test` checks that every building points at real content in `profile.json`, every city role and project has a building, and no buildings overlap or spill out of their district. CI runs it on every push.
+`npm test` checks that every building points at real content in `profile.json`, every city role and project has a building, and no buildings overlap or spill out of their district. CI runs it on every pull request and every push to `main`.
 
 To move or add a building, edit `STRUCTURES` in [`src/scripts/city/world.ts`](src/scripts/city/world.ts). Each structure has a `kind` (its look), a position, and a `ref` that points at a role or project in `profile.json`.
 
