@@ -77,7 +77,7 @@ export const PALETTES: Record<'day' | 'night', Palette> = {
 function shade(hex: string, p: Palette) {
   if (!p.night) return hex;
   const n = parseInt(hex.slice(1), 16);
-  const mix = (c: number, t: number) => Math.round(c * 0.55 + t * 0.45);
+  const mix = (c: number, t: number) => Math.round(c * 0.6 + t * 0.4);
   const r = mix(n >> 16, 0x0b), g = mix((n >> 8) & 255, 0x15), b = mix(n & 255, 0x38);
   return `#${((r << 16) | (g << 8) | b).toString(16).padStart(6, '0')}`;
 }
@@ -131,7 +131,7 @@ function box(ctx: Ctx, x: number, y: number, w: number, h: number, fill: string,
 function windows(
   ctx: Ctx, p: Palette, r: () => number,
   x: number, y: number, w: number, h: number,
-  ww = 4, wh = 5, gx = 3, gy = 4,
+  ww = 4, wh = 5, gx = 3, gy = 4, allOff = false,
 ) {
   const cols = Math.max(1, Math.floor((w + gx) / (ww + gx)));
   const rows = Math.max(1, Math.floor((h + gy) / (wh + gy)));
@@ -140,7 +140,7 @@ function windows(
     for (let i = 0; i < cols; i++) {
       const wx = ox + i * (ww + gx), wy = y + j * (wh + gy);
       if (p.night) {
-        rect(ctx, wx, wy, ww, wh, r() < 0.55 ? p.lit : p.unlit);
+        rect(ctx, wx, wy, ww, wh, !allOff && r() < 0.55 ? p.lit : p.unlit);
       } else {
         rect(ctx, wx, wy, ww, wh, p.glass[0]);
         rect(ctx, wx, wy, ww - 1, 1, p.glass[1]);
@@ -407,12 +407,12 @@ function drawStructure(ctx: Ctx, s: Structure, p: Palette) {
     case 'hall': {
       const t = top + 4; // flag sits 4px above the old box top, so the hit box (h: 108) now includes it
       const body = shade('#ece4d2', p), dark = shade('#b9ae96', p);
-      box(ctx, x, GROUND - 8, w, 8, dark, p);
-      box(ctx, x + 6, t + 34, w - 12, h - 46, body, p);
+      for (let i = 0; i < 3; i++) rect(ctx, x + i * 3, GROUND - 3 - i * 3, w - i * 6, 3, dark); // library-style steps
+      box(ctx, x + 6, t + 34, w - 12, h - 47, body, p);
       for (let i = 0; i < 6; i++) {
         const colX = x + 14 + i * ((w - 34) / 5);
-        rect(ctx, colX, t + 40, 6, h - 54, shade('#fffaf0', p));
-        rect(ctx, colX + 5, t + 40, 1, h - 54, dark);
+        rect(ctx, colX, t + 40, 6, h - 55, shade('#fffaf0', p));
+        rect(ctx, colX + 5, t + 40, 1, h - 55, dark);
       }
       for (let i = 0; i < 14; i++) rect(ctx, x + 2 + i * 4, t + 34 - i * 1.5, w - 4 - i * 8, 2, i === 0 ? dark : body);
       rect(ctx, x + 2, t + 32, w - 4, 3, p.outline);
@@ -526,20 +526,20 @@ function drawStructure(ctx: Ctx, s: Structure, p: Palette) {
     }
     case 'library': {
       const body = shade('#d9c9a8', p);
-      for (let i = 0; i < 3; i++) rect(ctx, x + i * 3, GROUND - 3 - i * 3, w - i * 6, 3, shade('#b8a888', p));
-      box(ctx, x + 8, top + 18, w - 16, h - 27, body, p);
-      for (let i = 0; i < 10; i++) rect(ctx, x + 6 + i * 4, top + 18 - i * 2, w - 12 - i * 8, 2, body);
-      rect(ctx, x + 6, top + 17, w - 12, 2, p.outline);
-      for (let i = 0; i < 4; i++) rect(ctx, x + 16 + i * ((w - 38) / 3), top + 19, 5, h - 29, shade('#f4ecd8', p));
-      door(ctx, cx, 10, 14, shade('#5a4030', p), GROUND - 9); // top of the steps
-      sign(ctx, label, cx, top + 20, '#2f6fd6', '#ffffff', p);
+      box(ctx, x, GROUND - 8, w, 8, shade('#b8a888', p), p); // slab base like City Hall
+      box(ctx, x + 8, top + 14, w - 16, h - 22, body, p);
+      for (let i = 0; i < 8; i++) rect(ctx, x + 6 + i * 3, top + 14 - i * 2, w - 12 - i * 6, 2, body);
+      rect(ctx, x + 6, top + 13, w - 12, 2, p.outline);
+      for (let i = 0; i < 4; i++) rect(ctx, x + 12 + i * ((w - 30) / 3), top + 15, 5, h - 24, shade('#f4ecd8', p));
+      door(ctx, cx, 10, 14, shade('#5a4030', p), GROUND - 8); // top of the slab
+      sign(ctx, label, cx, top + 16, '#2f6fd6', '#ffffff', p);
       break;
     }
     case 'watertower': {
       // The hit box runs up to the tip of the funnel, so the tank itself sits 6px below `top`.
       const tk = top + 6;
-      rect(ctx, x + 6, GROUND - 46, 2, 46, p.lamp);
-      rect(ctx, x + w - 8, GROUND - 46, 2, 46, p.lamp);
+      rect(ctx, x + 6, GROUND - 53, 2, 53, p.lamp);
+      rect(ctx, x + w - 8, GROUND - 53, 2, 53, p.lamp);
       for (let yy = GROUND - 40; yy < GROUND; yy += 12) rect(ctx, x + 6, yy, w - 12, 1, p.lamp);
       box(ctx, x, tk, w, 52, shade('#3b82f6', p), p);
       rect(ctx, x + 2, tk + 2, 3, 46, shade('#7fb0ff', p));
@@ -588,7 +588,7 @@ function drawStructure(ctx: Ctx, s: Structure, p: Palette) {
       rect(ctx, scx - 4, GROUND - 70, 8, 8, '#fff6dc');
       rect(ctx, scx, GROUND - 69, 1, 4, p.outline);
       rect(ctx, scx, GROUND - 66, 3, 1, p.outline);
-      windows(ctx, p, r, sx + 6, GROUND - 40, sw - 12, 22, 6, 5, 4, 4);
+      windows(ctx, p, r, sx + 6, GROUND - 40, sw - 12, 22, 6, 5, 4, 4, true); // lights off at night
       door(ctx, scx, 12, 14, shade('#5a4030', p));
       const pole = shade('#e8a33a', p);
       for (let i = 0; i <= 4; i++) rect(ctx, x + 4 + i * ((w - 40) / 4), GROUND - 78, 2, 78, pole);
@@ -623,7 +623,7 @@ function drawStructure(ctx: Ctx, s: Structure, p: Palette) {
           if (row === 1 && i === 2) continue;
           const wx = x + 8 + i * ((w - 24) / 4), wy = t + 36 + row * 16;
           rect(ctx, wx - 1, wy - 1, 10, 10, trim);
-          rect(ctx, wx, wy, 8, 8, p.night ? (i % 2 ? p.lit : p.unlit) : p.glass[0]);
+          rect(ctx, wx, wy, 8, 8, p.night ? p.unlit : p.glass[0]);
           rect(ctx, wx + 4, wy, 1, 8, trim);
         }
       rect(ctx, cx - 9, GROUND - 4, 18, 4, shade('#b9ae96', p));
@@ -694,10 +694,6 @@ function drawStructure(ctx: Ctx, s: Structure, p: Palette) {
       const hallW = w - 40, belt = GROUND - 10, bt = top + 18; // the stacks rise 18px above the hall
       box(ctx, x, bt + 26, hallW, h - 44, shade('#6f6252', p), p);
       for (let yy = bt + 30; yy < GROUND - 2; yy += 5) rect(ctx, x + 1, yy, hallW - 2, 1, shade('#5e5244', p));
-      for (let i = 0; i < hallW; i += 20) {
-        for (let k = 0; k < 12; k++) rect(ctx, x + i + k, bt + 26 - k, 1, k, shade('#8a7c68', p));
-        rect(ctx, x + i + 12, bt + 14, 1, 12, p.outline);
-      }
       // Smokestacks of different heights with warning bands
       for (const [sx, sh] of [[x + 6, 44], [x + 22, 32]] as const) {
         box(ctx, sx, bt + 26 - sh, 8, sh, shade('#9aa3ad', p), p);
@@ -780,7 +776,7 @@ function drawStructure(ctx: Ctx, s: Structure, p: Palette) {
       const steel = shade('#9aa3ad', p), dark = shade('#4a5260', p);
       // Chute from the bottom of the lake's tank down over the bed.
       const chuteX = x + 21;
-      rect(ctx, x + w + 3, GROUND - 44, 3, 18, dark);
+      rect(ctx, x + w + 3, GROUND - 51, 3, 25, dark);
       rect(ctx, chuteX, GROUND - 28, x + w + 6 - chuteX, 3, dark);
       rect(ctx, chuteX, GROUND - 25, 3, 3, dark);
       rect(ctx, chuteX + 1, GROUND - 27, x + w + 4 - chuteX, 1, steel);
@@ -1181,9 +1177,12 @@ function drawStreet(ctx: Ctx, p: Palette) {
     const gap = gapEnd - gapStart;
     if (gap < 14) return;
     const mid = Math.round(gapStart + gap / 2);
-    // Overrides: no tree between GenLedge and Super.com, nothing between Swap Robotics and the warp pipe, nothing between AltaML and its warp pipe, the Hall of Fame and its warp pipe, or City Hall and the park sign (the sign lights up at night instead), a lamp (not a tree) between the arcade and museum and between the warp pipe and KnowIdea.
-    if (s.id === 'genledge' || s.id === 'swap' || s.id === 'altaml' || s.id === 'halloffame' || s.id === 'cityhall') return;
-    if (i % 2 || s.id === 'arcade' || s.id === 'warp-2') lamp(ctx, mid, p);
+    // Overrides: no tree between GenLedge and Super.com, nothing between Swap Robotics and the warp pipe, nothing between Urban Marble and its warp pipe, the Hall of Fame and its warp pipe, or City Hall and the park sign (the sign lights up at night instead), a lamp (not a tree) between the arcade and museum, between the warp pipe and AltaML, between Go Lime and KnowIdea, and between KnowIdea and Urban Marble, and a tree after AltaML and after Eco Eats.
+    if (s.id === 'genledge' || s.id === 'swap' || s.id === 'marble' || s.id === 'halloffame' || s.id === 'cityhall') return;
+    // The trees that bracket the Pipe Muncher and Eco Eats pair travel with them, so the group sits centred between Communitech and Go Lime.
+    if (s.id === 'altaml') tree(ctx, next!.x - 12, p, 1);
+    else if (s.id === 'ecoeats') tree(ctx, gapStart + 9, p, 1);
+    else if (i % 2 || s.id === 'arcade' || s.id === 'warp-2' || s.id === 'golime' || s.id === 'knowidea') lamp(ctx, mid, p);
     else tree(ctx, mid - 5, p, 1);
   });
   // The civic green: extra trees behind the duck pond and around the park.
@@ -1486,15 +1485,15 @@ export function drawPackets(ctx: Ctx, paths: PreparedPath[], t: number, perPath:
 export function drawBeacons(ctx: Ctx, t: number, originX: number, offsetY: number, p: Palette) {
   const on = Math.floor(t / 600) % 2 === 0;
   if (!on) return;
-  const tops: [number, number][] = [];
+  const tops: [number, number, number?][] = [];
   for (const s of STRUCTURES) {
     if (s.kind === 'tower') tops.push([s.x + s.w / 2, GROUND - s.h - 17]);
-    if (s.kind === 'glass') tops.push([s.x + s.w / 2, GROUND - s.h - 13]);
+    if (s.kind === 'glass') tops.push([s.x + 24, GROUND - s.h - 14]); // KnowIdea's antenna is the column at s.x + 24, 12px tall
     if (s.kind === 'hq') tops.push([s.x + 16, GROUND - s.h - 2], [s.x + s.w - 16, GROUND - s.h - 2]);
-    if (s.kind === 'marble') tops.push([s.x + s.w / 2 - 1, GROUND - s.h - 7]);
+    if (s.kind === 'marble') tops.push([s.x + s.w / 2 - 1, GROUND - s.h - 12, 2]); // 2px mast, so a 2px light sits exactly on it
     if (s.kind === 'lab') tops.push([s.x + s.w / 2 - 1, GROUND - s.h + 1]);
   }
-  for (const [x, y] of tops) rect(ctx, x + originX - 1, y + offsetY, 3, 2, p.night ? '#ff5a5a' : '#e33b3b');
+  for (const [x, y, w = 3] of tops) rect(ctx, x + originX - (w === 3 ? 1 : 0), y + offsetY, w, 2, p.night ? '#ff5a5a' : '#e33b3b');
 }
 
 // Welcome ribbon geometry, shared by the baked banner and its live shine.
