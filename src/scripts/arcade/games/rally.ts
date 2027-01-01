@@ -81,7 +81,7 @@ function create(api: Api): Game {
     },
     pointer(_x, y, kind) {
       if (kind === 'down' || kind === 'move') dragY = y;
-      if (kind === 'up') dragY = null;
+      if (kind === 'up' || kind === 'cancel') dragY = null;
     },
     render() {
       ctx.fillStyle = '#2f6b3a';
@@ -110,5 +110,5 @@ function create(api: Api): Game {
   };
 }
 
-const mod: GameModule = { width: W, height: H, pad: 'dpad', best: 'none', create };
+const mod: GameModule = { width: W, height: H, best: 'none', create };
 export default mod;

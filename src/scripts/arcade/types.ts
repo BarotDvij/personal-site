@@ -21,7 +21,7 @@ export interface Api {
 
 export type Dir = 'ArrowUp' | 'ArrowDown' | 'ArrowLeft' | 'ArrowRight';
 
-export type PointerKind = 'down' | 'up' | 'move' | 'alt';
+export type PointerKind = 'down' | 'up' | 'move' | 'alt' | 'cancel';
 
 export interface Game {
   update(dt: number): void;
@@ -33,8 +33,6 @@ export interface Game {
 export interface GameModule {
   width: number;
   height: number;
-  /** Which on-screen controls to show on touch devices. */
-  pad: 'dpad' | 'dpad-ab' | 'none';
   /** How best scores compare. 'none' skips saving. */
   best: 'high' | 'low' | 'none';
   create(api: Api): Game;

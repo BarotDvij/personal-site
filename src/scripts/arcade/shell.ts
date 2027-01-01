@@ -1,9 +1,10 @@
 // The arcade cabinet: one window that runs any game from the catalog.
-// Handles input, the fixed-step loop, pause, restart, best scores, and
-// on-screen controls. Loaded only when a visitor starts a game.
+// Handles keyboard and touch input, the fixed-step loop, pause, restart, and
+// best scores. Loaded only when a visitor starts a game.
 
 import { gameById, type GameInfo } from './catalog';
 import type { Api, Game, GameModule } from './types';
+import { swipeDir } from './gesture';
 import { sfx } from '../sfx';
 
 const html = document.documentElement;
@@ -16,7 +17,6 @@ const bestEl = win.querySelector<HTMLElement>('[data-best]')!;
 const overlay = win.querySelector<HTMLElement>('.arcade-overlay')!;
 const helpEl = win.querySelector<HTMLElement>('.arcade-help')!;
 const creditEl = win.querySelector<HTMLElement>('.arcade-credit')!;
-const pad = win.querySelector<HTMLElement>('.arcade-pad')!;
 const pauseBtn = win.querySelector<HTMLButtonElement>('[data-arcade-pause]')!;
 
 let info: GameInfo | null = null;
@@ -105,7 +105,7 @@ const api: Api = {
 function fit() {
   if (!mod) return;
   const availW = Math.min(window.innerWidth - 32, 900);
-  const availH = window.innerHeight - (pad.offsetParent ? 330 : 210);
+  const availH = window.innerHeight - 210;
   scale = Math.max(1, Math.floor(Math.min(availW / mod.width, availH / mod.height)));
   canvas.style.width = `${mod.width * scale}px`;
   canvas.style.height = `${mod.height * scale}px`;
@@ -117,6 +117,7 @@ function start() {
   paused = false;
   pauseBtn.textContent = 'Pause';
   overlay.hidden = true;
+  touch = null;
   held.clear();
   fresh.clear();
   api.setScore(0);
@@ -194,47 +195,36 @@ function toGame(e: PointerEvent) {
   return [((e.clientX - r.left) / r.width) * (mod?.width ?? 1), ((e.clientY - r.top) / r.height) * (mod?.height ?? 1)];
 }
 
-let swipeStart: [number, number] | null = null;
+// The latest finger down owns the gesture. Moves and lifts from others are ignored.
+let touch: { id: number; x: number; y: number } | null = null;
 canvas.addEventListener('pointerdown', (e) => {
   if (!game || paused || ended) return;
   const [x, y] = toGame(e);
-  swipeStart = [e.clientX, e.clientY];
+  touch = { id: e.pointerId, x: e.clientX, y: e.clientY };
+  canvas.setPointerCapture(e.pointerId);
   game.pointer?.(x, y, e.button === 2 ? 'alt' : 'down');
 });
 canvas.addEventListener('pointermove', (e) => {
-  if (!game || paused || ended) return;
+  if (!game || paused || ended || (touch && touch.id !== e.pointerId)) return;
   const [x, y] = toGame(e);
   game.pointer?.(x, y, 'move');
-});
-canvas.addEventListener('pointerup', (e) => {
-  if (!game) return;
-  const [x, y] = toGame(e);
-  game.pointer?.(x, y, 'up');
-  if (swipeStart && game.swipe) {
-    const dx = e.clientX - swipeStart[0], dy = e.clientY - swipeStart[1];
-    if (Math.max(Math.abs(dx), Math.abs(dy)) > 24) {
-      game.swipe(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'ArrowRight' : 'ArrowLeft') : dy > 0 ? 'ArrowDown' : 'ArrowUp');
-    }
+  // Turn as soon as the finger has gone far enough, then measure the next
+  // turn from there, so one drag can steer through several corners.
+  const dir = touch && swipeDir(e.clientX - touch.x, e.clientY - touch.y);
+  if (dir) {
+    touch = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    game.swipe?.(dir);
   }
-  swipeStart = null;
 });
+const lift = (e: PointerEvent) => {
+  if (touch?.id !== e.pointerId) return;
+  touch = null;
+  const [x, y] = toGame(e);
+  game?.pointer?.(x, y, e.type === 'pointerup' && !paused ? 'up' : 'cancel');
+};
+canvas.addEventListener('pointerup', lift);
+canvas.addEventListener('pointercancel', lift);
 canvas.addEventListener('contextmenu', (e) => e.preventDefault());
-
-// On-screen buttons feed the same key set as the keyboard.
-for (const b of pad.querySelectorAll<HTMLElement>('[data-key]')) {
-  const k = b.dataset.key!;
-  const down = (e: Event) => {
-    e.preventDefault();
-    if (ended && (k === 'Space' || k === 'Enter')) return start();
-    if (!held.has(k)) fresh.add(k);
-    held.add(k);
-  };
-  const up = () => held.delete(k);
-  b.addEventListener('pointerdown', down);
-  b.addEventListener('pointerup', up);
-  b.addEventListener('pointerleave', up);
-  b.addEventListener('pointercancel', up);
-}
 
 overlay.addEventListener('click', () => (ended ? start() : togglePause(false)));
 pauseBtn.addEventListener('click', () => togglePause());
@@ -271,7 +261,6 @@ export async function openGame(id: string) {
   api.w = canvas.width = mod.width;
   api.h = canvas.height = mod.height;
   ctx.imageSmoothingEnabled = false;
-  pad.dataset.pad = mod.pad;
   fit();
   showBest();
   document.addEventListener('keydown', onKeyDown, true);

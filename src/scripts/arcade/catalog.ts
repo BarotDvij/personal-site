@@ -58,7 +58,7 @@ export const GAMES: GameInfo[] = [
     title: 'Block Stack',
     blurb: 'Stack, spin, and clear lines.',
     credit: 'Inspired by Tetris, the game that pulled me into competitive Tetris in high school, thanks to my friend Harris (aka Sup3rbob).',
-    help: 'Left and right to move, Up or X to rotate, Z to rotate back, Down to soft drop, Space to hard drop, C to hold.',
+    help: 'Left and right to move, Up or X to rotate, Z to rotate back, Down to soft drop, Space to hard drop, C to hold. On phones, drag to move, tap to rotate, flick down to drop.',
     load: () => import('./games/blocks'),
   },
   {

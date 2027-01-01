@@ -74,7 +74,7 @@ function create(api: Api): Game {
     },
     pointer(_x, _y, kind) {
       if (kind === 'down') flapping = true;
-      if (kind === 'up') flapping = false;
+      if (kind === 'up' || kind === 'cancel') flapping = false;
     },
     render() {
       const sky = ['#86bbf2', '#a5cff6', '#c6e2f8'];
@@ -133,5 +133,5 @@ function create(api: Api): Game {
   };
 }
 
-const mod: GameModule = { width: W, height: H, pad: 'dpad', best: 'high', create };
+const mod: GameModule = { width: W, height: H, best: 'high', create };
 export default mod;

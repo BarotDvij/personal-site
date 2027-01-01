@@ -118,5 +118,5 @@ function create(api: Api): Game {
   };
 }
 
-const mod: GameModule = { width: COLS * C, height: ROWS * C, pad: 'dpad', best: 'high', create };
+const mod: GameModule = { width: COLS * C, height: ROWS * C, best: 'high', create };
 export default mod;
