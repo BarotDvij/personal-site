@@ -30,6 +30,7 @@ const KICKS = [[0, 0], [-1, 0], [1, 0], [0, -1], [-2, 0], [2, 0], [0, 1]];
 const DAS = 150;
 const ARR = 40;
 const LOCK = 500;
+const FLICK_MS = 250;
 
 function create(api: Api): Game {
   const { ctx } = api;
@@ -48,6 +49,9 @@ function create(api: Api): Game {
   let score = 0;
   let dasDir = 0, dasTime = 0, arrTime = 0;
   let flash = 0;
+  let t = 0;
+  // One touch: where it began, the last cell it dragged to, and its locked axis.
+  let drag: { x: number; y: number; at: number; cell: number; axis: 'x' | 'y' | null } | null = null;
 
   const level = () => Math.floor(lines / 10) + 1;
   const gravity = () => Math.max(60, 800 - (level() - 1) * 70);
@@ -77,6 +81,7 @@ function create(api: Api): Game {
     fall = 0;
     lock = 0;
     lockMoves = 0;
+    drag = null; // a touch never carries over to the next piece
     if (!fits(cells, px, py)) {
       api.over(`Topped out. ${lines} lines, ${score} points.`);
     }
@@ -154,10 +159,18 @@ function create(api: Api): Game {
     return y;
   }
 
+  function hardDrop() {
+    const y = ghostY();
+    score += (y - py) * 2;
+    py = y;
+    place();
+  }
+
   next();
 
   return {
     update(dt) {
+      t += dt;
       if (flash > 0) flash -= dt;
       // Sideways movement with DAS (delay before repeat) and ARR (repeat rate)
       const left = api.held.has('ArrowLeft') || api.held.has('a');
@@ -188,10 +201,7 @@ function create(api: Api): Game {
         held = true;
       }
       if (api.pressed('Space')) {
-        const y = ghostY();
-        score += (y - py) * 2;
-        py = y;
-        place();
+        hardDrop();
         return;
       }
       const soft = api.held.has('ArrowDown') || api.held.has('s');
@@ -209,6 +219,34 @@ function create(api: Api): Game {
         if (lock >= LOCK) place();
       } else {
         lock = 0;
+      }
+    },
+    pointer(x, y, kind) {
+      if (kind === 'down') drag = { x, y, at: t, cell: 0, axis: null };
+      if (kind === 'cancel') drag = null;
+      if (!drag) return;
+      const dx = x - drag.x, dy = y - drag.y;
+      if (kind === 'move') {
+        if (!drag.axis && Math.max(Math.abs(dx), Math.abs(dy)) >= C) drag.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+        if (!drag.axis) return;
+        const cell = Math.trunc((drag.axis === 'x' ? dx : dy) / C);
+        if (drag.axis === 'x') {
+          for (; drag.cell < cell; drag.cell++) shift(1);
+          for (; drag.cell > cell; drag.cell--) shift(-1);
+        } else {
+          // A slow drag down is a soft drop.
+          for (; drag.cell < cell; drag.cell++) {
+            if (!fits(cells, px, py + 1)) continue;
+            py++;
+            score += 1;
+          }
+        }
+      }
+      if (kind === 'up') {
+        const { axis, at } = drag;
+        drag = null;
+        if (!axis) rotate(1);
+        else if (axis === 'y' && dy >= C * 3 && t - at <= FLICK_MS) hardDrop();
       }
     },
     render() {
@@ -243,5 +281,5 @@ function create(api: Api): Game {
   };
 }
 
-const mod: GameModule = { width: W, height: H, pad: 'dpad-ab', best: 'high', create };
+const mod: GameModule = { width: W, height: H, best: 'high', create };
 export default mod;
